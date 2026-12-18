@@ -1,0 +1,143 @@
+[
+  {
+    "start": 0,
+    "end": 7,
+    "icon": "map",
+    "label": "TIẾNG ANH GIAO TIẾP",
+    "heading": "Hỏi đường tự tin",
+    "sub": "Lạc đường? Bắt đầu bằng những câu đơn giản.",
+    "vi": "Lạc đường ở nước ngoài? Hãy cùng học cách hỏi đường bằng tiếng Anh nhé."
+  },
+  {
+    "start": 7,
+    "end": 15,
+    "icon": "hello",
+    "label": "BẮT ĐẦU LỊCH SỰ",
+    "heading": "Thu hút sự chú ý",
+    "en": "Excuse me, could you help me?",
+    "meaning": "Xin lỗi, bạn có thể giúp tôi không?",
+    "role": "BẠN",
+    "vi": "Bắt đầu lịch sự với câu: Xin lỗi, bạn có thể giúp tôi không?",
+    "english": "Excuse me, could you help me?"
+  },
+  {
+    "start": 15,
+    "end": 23,
+    "icon": "pin",
+    "label": "HỎI ĐỊA ĐIỂM",
+    "heading": "Tìm nhà ga",
+    "en": "Where is the train station?",
+    "meaning": "Nhà ga ở đâu vậy?",
+    "role": "BẠN",
+    "vi": "Muốn hỏi nhà ga ở đâu, bạn nói:",
+    "english": "Where is the train station?"
+  },
+  {
+    "start": 23,
+    "end": 31,
+    "icon": "map",
+    "label": "CÁCH HỎI KHÁC",
+    "heading": "Hỏi đường đến nơi cần tìm",
+    "en": "How do I get to the museum?",
+    "meaning": "Tôi đi đến bảo tàng bằng cách nào?",
+    "role": "BẠN",
+    "vi": "Hoặc hỏi cách đi đến bảo tàng:",
+    "english": "How do I get to the museum?"
+  },
+  {
+    "start": 31,
+    "end": 39,
+    "icon": "arrow",
+    "label": "NGHE CHỈ ĐƯỜNG",
+    "heading": "Đi thẳng",
+    "en": "Go straight ahead.",
+    "meaning": "Đi thẳng về phía trước.",
+    "role": "NGƯỜI CHỈ ĐƯỜNG",
+    "dark": true,
+    "vi": "Người chỉ đường có thể nói: Đi thẳng về phía trước.",
+    "english": "Go straight ahead."
+  },
+  {
+    "start": 39,
+    "end": 47,
+    "icon": "left",
+    "label": "HƯỚNG RẼ",
+    "heading": "Rẽ trái",
+    "en": "Turn left at the traffic light.",
+    "meaning": "Rẽ trái tại đèn giao thông.",
+    "role": "NGƯỜI CHỈ ĐƯỜNG",
+    "dark": true,
+    "vi": "Rẽ trái tại đèn giao thông là:",
+    "english": "Turn left at the traffic light."
+  },
+  {
+    "start": 47,
+    "end": 55,
+    "icon": "right",
+    "label": "HƯỚNG RẼ",
+    "heading": "Rẽ phải",
+    "en": "Turn right at the next street.",
+    "meaning": "Rẽ phải ở con đường tiếp theo.",
+    "role": "NGƯỜI CHỈ ĐƯỜNG",
+    "dark": true,
+    "vi": "Còn rẽ phải ở con đường tiếp theo:",
+    "english": "Turn right at the next street."
+  },
+  {
+    "start": 55,
+    "end": 63,
+    "icon": "clock",
+    "label": "HỎI THÊM",
+    "heading": "Có xa không?",
+    "en": "Is it far from here?",
+    "meaning": "Từ đây đến đó có xa không?",
+    "role": "BẠN",
+    "vi": "Muốn biết có xa không, hãy hỏi:",
+    "english": "Is it far from here?"
+  },
+  {
+    "start": 63,
+    "end": 71,
+    "icon": "walk",
+    "label": "CÂU TRẢ LỜI",
+    "heading": "Đi bộ khoảng 5 phút",
+    "en": "It’s about a five-minute walk.",
+    "meaning": "Đi bộ khoảng năm phút.",
+    "role": "NGƯỜI CHỈ ĐƯỜNG",
+    "dark": true,
+    "vi": "Nếu đi bộ khoảng năm phút, bạn có thể nghe:",
+    "english": "It’s about a five-minute walk."
+  },
+  {
+    "start": 71,
+    "end": 77,
+    "icon": "heart",
+    "label": "KẾT THÚC LỊCH SỰ",
+    "heading": "Đừng quên cảm ơn",
+    "en": "Thank you for your help!",
+    "meaning": "Cảm ơn bạn đã giúp đỡ!",
+    "role": "BẠN",
+    "vi": "Và đừng quên cảm ơn nhé:",
+    "english": "Thank you for your help!"
+  },
+  {
+    "start": 77,
+    "end": 85,
+    "icon": "question",
+    "label": "ĐẾN LƯỢT BẠN!",
+    "heading": "Nhà ga ở đâu?",
+    "sub": "Bạn sẽ hỏi bằng tiếng Anh thế nào?",
+    "vi": "Nhà ga ở đâu? Bạn hỏi thế nào?"
+  },
+  {
+    "start": 85,
+    "end": 90,
+    "icon": "pin",
+    "label": "GỢI Ý ĐÁP ÁN",
+    "heading": "Bạn nói được chưa?",
+    "en": "Where is the train station?",
+    "meaning": "Nhà ga ở đâu vậy?",
+    "role": "BẠN",
+    "english": "Where is the train station?"
+  }
+]
