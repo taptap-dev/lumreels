@@ -1,10 +1,10 @@
 [
-  {"a":0,"b":3,"group":"phrase","kind":"lesson","label":"HỎI ĐƯỜNG","icon":"question","lang":"en","text":"Where is the station?","meaning":"Nhà ga ở đâu?"},
+  {"a":0,"b":3,"group":"phrase","kind":"lesson","cue":"section","label":"HỎI ĐƯỜNG","icon":"question","lang":"en","text":"Where is the station?","meaning":"Nhà ga ở đâu?"},
   {"a":3,"b":6,"group":"phrase","kind":"lesson","label":"HỎI ĐƯỜNG","icon":"question","lang":"vi","text":"Bạn hỏi nhà ga ở đâu.","meaning":"station = nhà ga"},
   {"a":6,"b":9,"group":"review","kind":"recap","heading":"Các câu cần nhớ","label":"ÔN TẬP","icon":"check","lang":"en","text":"Where is the station?","meaning":"Nhà ga ở đâu?"},
   {"a":9,"b":12,"group":"review","kind":"recap","heading":"Các câu cần nhớ","label":"ÔN TẬP","icon":"check","lang":"en","text":"Thank you!","meaning":"Cảm ơn!"},
   {"a":12,"b":15,"group":"exercise","kind":"practice","label":"ĐẾN LƯỢT BẠN","icon":"question","lang":"vi","text":"Bạn hỏi thế nào?","meaning":"Nhà ga ở đâu?"},
   {"a":15,"b":19,"group":"exercise","kind":"practice","label":"ĐẾN LƯỢT BẠN","icon":"question","lang":"pause","text":"","meaning":"Bạn thử nói trước nhé!"},
-  {"a":19,"b":22,"group":"answer","kind":"lesson","label":"ĐÁP ÁN","icon":"check","lang":"en","text":"Where is the station?","meaning":"Nhà ga ở đâu?"},
+  {"a":19,"b":22,"group":"answer","kind":"lesson","cue":"answer","label":"ĐÁP ÁN","icon":"check","lang":"en","text":"Where is the station?","meaning":"Nhà ga ở đâu?"},
   {"a":22,"b":26,"group":"ending","kind":"follow","heading":"Cùng mình học tiếp ở video sau nhé!","label":"THEO DÕI","icon":"plane","lang":"vi","text":"Theo dõi để cùng học tiếp nhé!","meaning":"Cùng học tiếp nhé!"}
 ]

@@ -1,0 +1,9 @@
+{
+  "id": "166-button-3-v1",
+  "voiceRmsRatio": 0.63,
+  "maxEffectRms": 0.085,
+  "maxEffectPeak": 0.25,
+  "followDelay": 1,
+  "buttonSource": "https://www.soundjay.com/buttons_c2026/sounds/button-3.mp3",
+  "buttonSha256": "596a6de708bd2722e1fbd57d95712da411eade757af9f8e39b61faed073ffec0"
+}

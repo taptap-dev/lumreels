@@ -24,7 +24,7 @@ function render(t) {
     if(g.kind==='recap') {
       h=`<div class="context">${esc(g.heading)}</div><div class="cards">`+english.map((e,j)=>`<div class="row" style="opacity:${ease((t-e.a)/.4)};transform:translateX(${(1-ease((t-e.a)/.4))*(j%2?45:-45)}px)"><span class="row-num">${String(j+1).padStart(2,'0')}</span><span>${esc(e.text)}</span><span class="row-arrow">›</span></div>`).join('')+'</div>';
     } else if(g.kind==='follow') {
-      h=`<div class="prompt">${esc(g.heading)}</div><div class="follow" style="opacity:${ease((local-1)/.5)}">＋ Theo dõi</div>`;
+      h=`<div class="prompt">${esc(g.heading)}</div><div class="follow" style="opacity:${ease((local-__FOLLOW_DELAY__)/.5)}">＋ Theo dõi</div>`;
     } else if(g.kind==='practice') {
       const left=Math.max(1,Math.ceil(item.b-t));
       h=`<div class="prompt">${esc(item.meaning)}</div>${item.lang==='pause'?`<div class="count">${left}</div>`:''}`;
