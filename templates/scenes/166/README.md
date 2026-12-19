@@ -24,7 +24,7 @@ Nếu đã có HTML và chỉ cần âm thanh: `node templates/scenes/166/audio.
 
 ## Preset âm thanh và vị trí chèn
 
-- `section`: SoundJay Button 3, cắt khoảng lặng, khoảng 0,16 giây. Đặt `"cue":"section"` ở **dòng đầu group bắt đầu chủ đề mới**, không đánh dấu mọi câu hay mọi lượt nói. Mở bài và nhãn `ÔN TẬP` tự có tiếng này.
+- `section`: SoundJay Button 3, cắt khoảng lặng, khoảng 0,16 giây. Đặt `"cue":"section"` ở **dòng đầu group bắt đầu chủ đề mới**, không đánh dấu mọi câu hay mọi lượt nói. Không phát hiệu ứng chuyển phần ở giây 0 khi mở video, kể cả timeline cũ có `cue:section` ở đầu. Nhãn `ÔN TẬP` ở các phần sau tự có tiếng này.
 - `question`: tiếng câu hỏi 0,16 giây. `kind:practice` và nhãn `LUYỆN TẬP` tự có; có thể đặt `"cue":"question"` cho nhãn khác. Chỉ chèn khi câu hỏi hiện, không chèn mỗi số đếm ngược.
 - `answer`: ding 0,22 giây ở đầu đáp án. Nhãn `ĐÁP ÁN` hoặc group lesson ngay sau practice có pause được nhận tự động; nhãn tùy chỉnh dùng `"cue":"answer"`.
 - `kind:recap`: tiếng chạm 0,075 giây theo mốc `a` của từng thẻ câu Anh; không phát lại các thẻ cũ.

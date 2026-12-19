@@ -15,7 +15,8 @@ const labelKey=s=>s.normalize('NFC').trim().toLocaleUpperCase('vi');
 export function planCues(items) {
   const groups=timelineGroups(items), events=[];
   for(const x of items) if(x.cue!==undefined&&!Object.hasOwn(cueTypes,x.cue)) throw new Error(`cue không hợp lệ: ${x.cue}`);
-  const add=(t,type,group)=>events.push({t,type,group});
+  // Opening the video is not a section change, even with a legacy section cue.
+  const add=(t,type,group)=>{if(t===0&&type==='section')return;events.push({t,type,group});};
   groups.forEach((g,i)=>{
     const raw=items.find(x=>x.group===g.id), explicit=raw.cue;
     // A section cue belongs to a visual group boundary, never to a new speaker alone.
@@ -31,7 +32,7 @@ export function planCues(items) {
     } else if(explicit!==undefined) add(g.a,cueTypes[explicit],g.id);
     else if(labelKey(g.label)==='ĐÁP ÁN'||(groups[i-1]?.kind==='practice'&&groups[i-1].items.at(-1).lang==='pause'))add(g.a,'answer',g.id);
     else if(labelKey(g.label)==='LUYỆN TẬP')add(g.a,'question',g.id);
-    else if(i===0||labelKey(g.label)==='ÔN TẬP')add(g.a,'section',g.id);
+    else if(labelKey(g.label)==='ÔN TẬP')add(g.a,'section',g.id);
   });
   return events.sort((a,b)=>a.t-b.t);
 }
