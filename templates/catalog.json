@@ -2743,5 +2743,21 @@
   "name_en": "English conversation bubbles",
   "blurb_en": "Short language lessons with navy and yellow dialogue bubbles and practice.",
   "genre_en": "English conversation / short lessons"
+ },
+ {
+  "id": "166",
+  "name": "Học giao tiếp trên trang vở",
+  "blurb": "Bài học hội thoại trên nền giấy kẻ, chữ lớn, nút ôn tập và lời nhắc theo dõi.",
+  "category": "faceless",
+  "genre": "tiếng Anh giao tiếp / bài học tình huống",
+  "technique": [
+   "svg",
+   "dom"
+  ],
+  "difficulty": 2,
+  "narration": true,
+  "name_en": "Conversation lessons on notebook paper",
+  "blurb_en": "Conversation lessons with notebook lines, large text, review buttons and a follow prompt.",
+  "genre_en": "English conversation / situational lesson"
  }
 ]
