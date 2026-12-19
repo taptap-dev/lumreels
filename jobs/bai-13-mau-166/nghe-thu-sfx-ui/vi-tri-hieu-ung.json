@@ -1,0 +1,93 @@
+[
+  {
+    "time": 0,
+    "type": "chuyen-phan",
+    "duration": 0.13,
+    "effect_rms": 0.049214275491681274,
+    "nearby_voice_rms": 0.11380987614393234
+  },
+  {
+    "time": 6.45,
+    "type": "chuyen-phan",
+    "duration": 0.13,
+    "effect_rms": 0.046008325348183464,
+    "nearby_voice_rms": 0.09332167357206345
+  },
+  {
+    "time": 23.3,
+    "type": "chuyen-phan",
+    "duration": 0.13,
+    "effect_rms": 0.04651792346579318,
+    "nearby_voice_rms": 0.10725633054971695
+  },
+  {
+    "time": 44.365,
+    "type": "chuyen-phan",
+    "duration": 0.13,
+    "effect_rms": 0.037897636257112025,
+    "nearby_voice_rms": 0.060154978185892105
+  },
+  {
+    "time": 74.355,
+    "type": "chuyen-phan",
+    "duration": 0.13,
+    "effect_rms": 0.04739162676799797,
+    "nearby_voice_rms": 0.10373663157224655
+  },
+  {
+    "time": 96.565,
+    "type": "chuyen-phan",
+    "duration": 0.13,
+    "effect_rms": 0.054834976061753214,
+    "nearby_voice_rms": 0.12282625585794449
+  },
+  {
+    "time": 99.415,
+    "type": "the-on-tap",
+    "duration": 0.075,
+    "effect_rms": 0.05983451887965203,
+    "nearby_voice_rms": 0.09497542679309845
+  },
+  {
+    "time": 102.09,
+    "type": "the-on-tap",
+    "duration": 0.075,
+    "effect_rms": 0.05854388415813447,
+    "nearby_voice_rms": 0.09292680025100708
+  },
+  {
+    "time": 104.69,
+    "type": "the-on-tap",
+    "duration": 0.075,
+    "effect_rms": 0.06483740530908108,
+    "nearby_voice_rms": 0.10291651636362076
+  },
+  {
+    "time": 107.79,
+    "type": "cau-hoi",
+    "duration": 0.16,
+    "effect_rms": 0.07658318012952804,
+    "nearby_voice_rms": 0.12156060338020325
+  },
+  {
+    "time": 111.36,
+    "type": "cau-hoi",
+    "duration": 0.16,
+    "effect_rms": 0.07536233380436896,
+    "nearby_voice_rms": 0.11962275207042694
+  },
+  {
+    "time": 115.36,
+    "type": "dap-an",
+    "duration": 0.22,
+    "effect_rms": 0.04978213593363762,
+    "nearby_voice_rms": 0.07901926338672638
+  },
+  {
+    "time": 119.085,
+    "type": "theo-doi",
+    "duration": 0.24,
+    "effect_rms": 0.079873758405447,
+    "nearby_voice_rms": 0.12678374350070953
+  }
+]

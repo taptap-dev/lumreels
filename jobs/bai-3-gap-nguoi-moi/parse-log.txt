@@ -1,0 +1,88 @@
+Items 87 pause 3
+0 vi CRIS Hello các con vợ! Hôm nay tiếp tục nói tiếng Anh cùng Cris nhé!
+1 vi CRIS Có bao giờ gặp người mới, bạn nói ‘Hello’ rất tự tin… xong hết vốn, hai người đứng nhìn nhau chưa?
+2 vi CRIS Hôm nay mình tập chào hỏi, giới thiệu tên, nói mình đến từ đâu và hỏi lại người ta. Cho cuộc trò chuyện có đường đi tiếp
+3 vi CRIS Tưởng tượng bạn vừa nhận phòng khách sạn xong, xuống khu sinh hoạt chung thì gặp Alex. Hai người bắt chuyện thế này.
+4 en ALEX Hi, I’m Alex. What’s your name?
+5 en CRIS Hi, I’m Cris. Nice to meet you.
+6 en ALEX Nice to meet you too. Where are you from?
+7 en CRIS I’m from Vietnam. How about you?
+8 en ALEX I’m from Canada.
+9 vi CRIS Đấy! Có tên, có quê quán, hai bên đều được nói. Mình đã vượt qua vòng ‘Hello rồi đứng cười’!
+10 vi CRIS Muốn chào và giới thiệu tên, bạn nói:
+11 en CRIS Hi, I’m Cris.
+12 vi CRIS Chào bạn, mình là Cris.
+13 vi CRIS Thay Cris bằng tên của bạn là dùng được ngay.
+14 en CRIS My name is…
+15 vi CRIS cũng đúng, nhưng hôm nay cứ chọn một cách cho dễ nhớ nha.
+16 vi CRIS Khi người ta hỏi:
+17 en CRIS Where are you from?
+18 vi CRIS Bạn đến từ đâu?
+19 vi CRIS Bạn có thể trả lời:
+20 en CRIS I’m from Vietnam.
+21 vi CRIS Mình đến từ Việt Nam.
+22 vi CRIS Bạn cũng có thể nói tên thành phố, chẳng hạn
+23 en CRIS I’m from Hanoi.
+24 vi CRIS Nếu người kia chưa biết Hà Nội ở đâu thì thêm:
+25 en CRIS It’s in Vietnam.
+26 vi CRIS Thành phố đó ở Việt Nam.
+27 vi CRIS Trả lời xong, mình hỏi lại:
+28 en CRIS How about you?
+29 vi CRIS Còn bạn thì sao?
+30 vi CRIS Ghép lại nhé:
+31 en CRIS I’m from Vietnam. How about you?
+32 vi CRIS Vừa trả lời, vừa cho người ta cơ hội chia sẻ. Cuộc trò chuyện là chuyền bóng, mình đừng ôm bóng chạy về nhà nha!
+33 vi CRIS Còn khi mới làm quen, bạn có thể nói
+34 en CRIS Nice to meet you.
+35 vi CRIS Rất vui được gặp bạn. Nếu người ta nói trước, mình đáp
+36 en CRIS Nice to meet you too.
+37 vi CRIS Mình cũng vậy.
+38 vi CRIS Nhưng làm quen ngoài đời thì đâu phải ai cũng nói đúng kịch bản của Cris. Có người sẽ hỏi thêm:
+39 en ALEX Where do you live now?
+40 vi CRIS Câu này hỏi nơi đang sống. Ví dụ bạn quê Hà Nội nhưng hiện sống ở Đà Nẵng, thì trả lời theo nơi đang sống nhé:
+41 en CRIS I live in Da Nang. How about you?
+42 en ALEX I live in Toronto.
+43 vi CRIS Thấy chưa, câu
+44 en CRIS How about you?
+45 vi CRIS lại dùng được rồi! Trong đoạn này,
+46 en CRIS I’m from…
+47 vi CRIS nói mình đến từ đâu;
+48 en CRIS I live in…
+49 vi CRIS nói nơi mình đang sống.
+50 vi CRIS Còn nếu người ta nói tên một thành phố mà bạn chưa biết thì sao? Đừng vội gật như thể mình có nguyên căn hộ ở đó nha.
+51 en ALEX I’m from Bristol.
+52 en CRIS Where’s that?
+53 en ALEX It’s in England.
+54 en CRIS Where’s that?
+55 vi CRIS Chỗ đó ở đâu vậy? Hỏi một câu ngắn là mình hiểu thêm, người ta cũng có chuyện để kể tiếp.
+56 vi CRIS Rồi, giờ các con vợ vào vai chính nhé! Alex hỏi, bạn trả lời bằng thông tin của mình. Mỗi lượt có năm giây. Cứ nói ra th
+57 en ALEX Hi, I’m Alex. What’s your name?
+58 pause  
+59 vi CRIS Ví dụ, nếu là Cris thì mình nói:
+60 en CRIS Hi, I’m Cris. Nice to meet you.
+61 en ALEX Nice to meet you too. Where are you from?
+62 pause  
+63 en CRIS I’m from Vietnam. How about you?
+64 en ALEX I’m from Bristol.
+65 pause  
+66 en CRIS Where’s that?
+67 en ALEX It’s in England.
+68 vi CRIS Đấy, mình đã tiếp tục được cuộc trò chuyện rồi! Nếu chưa kịp trả lời thì tua lại, thử thêm một lượt nha.
+69 vi CRIS Trước khi đi, mình bỏ túi ba câu chính:
+70 vi CRIS Giới thiệu tên:
+71 en CRIS Hi, I’m Cris.
+72 vi CRIS Nói mình đến từ đâu:
+73 en CRIS I’m from Vietnam.
+74 vi CRIS Hỏi lại người kia:
+75 en CRIS How about you?
+76 vi CRIS Còn
+77 en CRIS Nice to meet you
+78 vi CRIS là câu chào làm quen;
+79 en CRIS I live in…
+80 vi CRIS dùng để nói nơi đang sống; chưa biết địa danh ở đâu thì hỏi
+81 en CRIS Where’s that?
+82 vi CRIS Giờ thử nói tên mình, nơi mình đến, rồi thêm
+83 en CRIS How about you?
+84 vi CRIS một lần nữa nha!
+85 vi CRIS Hẹn gặp lại các con vợ ở tình huống tiếp theo. Lần tới gặp người mới, mình có chuyện để nói rồi đó!
+86 end  

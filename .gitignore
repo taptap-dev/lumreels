@@ -5,7 +5,6 @@ engine/fonts/
 engine/audio/samples/*.wav
 
 # dữ liệu chạy
-jobs/
 _out_test/
 **/.hyperframes/
 **/scene/lib/
@@ -40,7 +39,6 @@ site/publish.sh
 __pycache__/
 *.pyc
 engine/audio/samples/voices/
-jobs/*/audio/
 _pr/
 _plans/
 _final/

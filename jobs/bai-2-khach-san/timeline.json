@@ -1,0 +1,292 @@
+[
+  {
+    "a": 0.0,
+    "b": 10.61,
+    "group": "intro",
+    "label": "TẠI KHÁCH SẠN",
+    "icon": "question",
+    "lang": "vi",
+    "text": "Kéo vali tới khách sạn lúc mười một giờ trưa, mà hai giờ mới được nhận phòng? Chưa cần ngồi ôm vali đâu! Mình thử hỏi nhận phòng sớm, không được thì gửi đồ rồi đi ăn.",
+    "meaning": "Tới sớm, nhận phòng thế nào?"
+  },
+  {
+    "a": 10.61,
+    "b": 13.61,
+    "group": "dat",
+    "label": "ĐÃ ĐẶT PHÒNG",
+    "icon": "checkin",
+    "lang": "en",
+    "text": "Hi! How can I help you?",
+    "meaning": "Xin chào! Tôi có thể giúp gì?"
+  },
+  {
+    "a": 13.61,
+    "b": 19.285,
+    "group": "dat",
+    "label": "ĐÃ ĐẶT PHÒNG",
+    "icon": "checkin",
+    "lang": "en",
+    "text": "Hi, I’d like to check in. I have a reservation under the name Minh Nguyen.",
+    "meaning": "Tôi muốn nhận phòng. Tôi đặt phòng dưới tên Minh Nguyen."
+  },
+  {
+    "a": 19.285,
+    "b": 30.055,
+    "group": "dat",
+    "label": "ĐÃ ĐẶT PHÒNG",
+    "icon": "checkin",
+    "lang": "vi",
+    "text": "Chào bạn, tôi muốn nhận phòng. Tôi đã đặt phòng dưới tên Minh Nguyen. Cụm under the name dùng để nói tên trên đặt chỗ. Nhớ dùng đúng tên trong xác nhận đặt phòng của bạn nhé.",
+    "meaning": "reservation = đặt chỗ"
+  },
+  {
+    "a": 30.055,
+    "b": 33.33,
+    "group": "giayto",
+    "label": "ĐƯA GIẤY TỜ",
+    "icon": "passport",
+    "lang": "en",
+    "text": "May I see your passport, please?",
+    "meaning": "Cho tôi xem hộ chiếu được không?"
+  },
+  {
+    "a": 33.33,
+    "b": 37.06,
+    "group": "giayto",
+    "label": "ĐƯA GIẤY TỜ",
+    "icon": "passport",
+    "lang": "vi",
+    "text": "Họ xin xem hộ chiếu. Bạn đưa hộ chiếu và nói:",
+    "meaning": "Đưa hộ chiếu cho lễ tân"
+  },
+  {
+    "a": 37.06,
+    "b": 40.06,
+    "group": "giayto",
+    "label": "ĐƯA GIẤY TỜ",
+    "icon": "passport",
+    "lang": "en",
+    "text": "Here you go.",
+    "meaning": "Đây nhé."
+  },
+  {
+    "a": 40.06,
+    "b": 45.47,
+    "group": "giayto",
+    "label": "ĐƯA GIẤY TỜ",
+    "icon": "passport",
+    "lang": "vi",
+    "text": "Đây nhé. Câu này dùng khi đưa một món đồ cho người khác, không chỉ riêng hộ chiếu.",
+    "meaning": "Dùng khi đưa một món đồ"
+  },
+  {
+    "a": 45.47,
+    "b": 48.82,
+    "group": "som",
+    "label": "NHẬN PHÒNG SỚM",
+    "icon": "clock",
+    "lang": "en",
+    "text": "Is early check-in available?",
+    "meaning": "Có thể nhận phòng sớm không?"
+  },
+  {
+    "a": 48.82,
+    "b": 58.07,
+    "group": "som",
+    "label": "NHẬN PHÒNG SỚM",
+    "icon": "clock",
+    "lang": "vi",
+    "text": "Khách sạn có cho nhận phòng sớm không? Có nơi hỗ trợ khi đã có phòng trống, có nơi tính thêm phí. Nếu họ nói được, bạn hỏi tiếp cho rõ:",
+    "meaning": "early check-in = nhận phòng sớm"
+  },
+  {
+    "a": 58.07,
+    "b": 61.245,
+    "group": "som",
+    "label": "NHẬN PHÒNG SỚM",
+    "icon": "clock",
+    "lang": "en",
+    "text": "Is there an extra charge?",
+    "meaning": "Có phụ phí không?"
+  },
+  {
+    "a": 61.245,
+    "b": 66.735,
+    "group": "som",
+    "label": "NHẬN PHÒNG SỚM",
+    "icon": "clock",
+    "lang": "vi",
+    "text": "Có phụ phí không? Hỏi trước để nhận phòng vui vẻ, khỏi bất ngờ lúc thanh toán.",
+    "meaning": "extra charge = phụ phí"
+  },
+  {
+    "a": 66.735,
+    "b": 70.31,
+    "group": "hanhly",
+    "label": "GỬI HÀNH LÝ",
+    "icon": "hand",
+    "lang": "en",
+    "text": "I'm sorry, your room isn't ready yet.",
+    "meaning": "Xin lỗi, phòng của bạn chưa sẵn sàng."
+  },
+  {
+    "a": 70.31,
+    "b": 74.52,
+    "group": "hanhly",
+    "label": "GỬI HÀNH LÝ",
+    "icon": "hand",
+    "lang": "vi",
+    "text": "Phòng của bạn chưa sẵn sàng. Mình có thể hỏi gửi hành lý:",
+    "meaning": "Có thể gửi hành lý không?"
+  },
+  {
+    "a": 74.52,
+    "b": 78.245,
+    "group": "hanhly",
+    "label": "GỬI HÀNH LÝ",
+    "icon": "hand",
+    "lang": "en",
+    "text": "Could you store my luggage until check-in?",
+    "meaning": "Bạn giữ giúp hành lý tới lúc nhận phòng được không?"
+  },
+  {
+    "a": 78.245,
+    "b": 86.695,
+    "group": "hanhly",
+    "label": "GỬI HÀNH LÝ",
+    "icon": "hand",
+    "lang": "vi",
+    "text": "Bạn giữ giúp hành lý của tôi tới lúc nhận phòng được không? Luggage là hành lý nói chung; khi dùng theo nghĩa này, mình không thêm s.",
+    "meaning": "luggage: không thêm s"
+  },
+  {
+    "a": 86.695,
+    "b": 92.665,
+    "group": "sang",
+    "label": "HỎI VỀ BỮA SÁNG",
+    "icon": "clock",
+    "lang": "vi",
+    "text": "Đến giờ quay lại, nhận chìa khóa xong nhớ hỏi bữa sáng có nằm trong giá phòng không.",
+    "meaning": "Bữa sáng có trong giá phòng?"
+  },
+  {
+    "a": 92.665,
+    "b": 95.715,
+    "group": "sang",
+    "label": "HỎI VỀ BỮA SÁNG",
+    "icon": "clock",
+    "lang": "en",
+    "text": "Is breakfast included?",
+    "meaning": "Bữa sáng có bao gồm không?"
+  },
+  {
+    "a": 95.715,
+    "b": 98.715,
+    "group": "sang",
+    "label": "HỎI VỀ BỮA SÁNG",
+    "icon": "clock",
+    "lang": "vi",
+    "text": "Nếu có, hỏi tiếp:",
+    "meaning": "Hỏi giờ phục vụ"
+  },
+  {
+    "a": 98.715,
+    "b": 101.915,
+    "group": "sang",
+    "label": "HỎI VỀ BỮA SÁNG",
+    "icon": "clock",
+    "lang": "en",
+    "text": "What time is breakfast served?",
+    "meaning": "Bữa sáng phục vụ lúc mấy giờ?"
+  },
+  {
+    "a": 101.915,
+    "b": 107.725,
+    "group": "sang",
+    "label": "HỎI VỀ BỮA SÁNG",
+    "icon": "clock",
+    "lang": "vi",
+    "text": "Bữa sáng phục vụ lúc mấy giờ? Đỡ cảnh ngủ dậy thong thả rồi xuống nhìn người ta dọn bàn!",
+    "meaning": "Hỏi trước để khỏi lỡ bữa sáng"
+  },
+  {
+    "a": 107.725,
+    "b": 110.725,
+    "group": "on",
+    "label": "ÔN TẬP",
+    "icon": "check",
+    "lang": "vi",
+    "text": "Ba câu nên nhớ khi đến sớm.",
+    "meaning": "Ba câu cần nhớ"
+  },
+  {
+    "a": 110.725,
+    "b": 114.075,
+    "group": "on",
+    "label": "ÔN TẬP",
+    "icon": "check",
+    "lang": "en",
+    "text": "Is early check-in available?",
+    "meaning": "Có thể nhận phòng sớm không?"
+  },
+  {
+    "a": 114.075,
+    "b": 117.25,
+    "group": "on",
+    "label": "ÔN TẬP",
+    "icon": "check",
+    "lang": "en",
+    "text": "Is there an extra charge?",
+    "meaning": "Có phụ phí không?"
+  },
+  {
+    "a": 117.25,
+    "b": 120.975,
+    "group": "on",
+    "label": "ÔN TẬP",
+    "icon": "check",
+    "lang": "en",
+    "text": "Could you store my luggage until check-in?",
+    "meaning": "Giữ giúp hành lý được không?"
+  },
+  {
+    "a": 120.975,
+    "b": 126.385,
+    "group": "luyen",
+    "label": "ĐẾN LƯỢT BẠN",
+    "icon": "question",
+    "lang": "vi",
+    "text": "Đến lượt bạn! Muốn hỏi bữa sáng có bao gồm trong giá phòng không, bạn nói gì?",
+    "meaning": "Bữa sáng có bao gồm không?"
+  },
+  {
+    "a": 126.385,
+    "b": 130.385,
+    "group": "luyen",
+    "label": "ĐẾN LƯỢT BẠN",
+    "icon": "question",
+    "lang": "pause",
+    "text": "",
+    "meaning": "Bạn thử nói trước nhé!"
+  },
+  {
+    "a": 130.385,
+    "b": 133.435,
+    "group": "dap",
+    "label": "ĐÁP ÁN",
+    "icon": "check",
+    "lang": "en",
+    "text": "Is breakfast included?",
+    "meaning": "Bữa sáng có bao gồm không?"
+  },
+  {
+    "a": 133.435,
+    "b": 139.085,
+    "group": "ket",
+    "label": "THEO DÕI",
+    "icon": "plane",
+    "lang": "vi",
+    "text": "Nhấn theo dõi để cùng mình học thêm những tình huống dùng được ngay ở video tiếp theo nhé!",
+    "meaning": "Cùng mình học tiếp ở video sau nhé!"
+  }
+]

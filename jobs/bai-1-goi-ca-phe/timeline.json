@@ -1,0 +1,290 @@
+[
+  {
+    "a": 0.0,
+    "b": 10.14,
+    "lang": "vi",
+    "text": "Vào quán cà phê, nhìn menu thì hiểu mà tới lượt gọi món lại đứng hình? Bình tĩnh! Hôm nay mình gọi một ly mang đi, rồi xử lý luôn tình huống nhận nhầm đồ nhé.",
+    "label": "GỌI CÀ PHÊ KHÔNG ĐỨNG HÌNH",
+    "meaning": "Bạn sẽ gọi món thế nào?",
+    "icon": "question"
+  },
+  {
+    "a": 10.14,
+    "b": 13.34,
+    "lang": "en",
+    "text": "Hi! What can I get for you?",
+    "label": "NHÂN VIÊN",
+    "meaning": "Bạn muốn dùng gì?",
+    "icon": "checkin"
+  },
+  {
+    "a": 13.34,
+    "b": 18.44,
+    "lang": "vi",
+    "text": "Nhân viên đang hỏi: Bạn muốn dùng gì? Mình gọi một ly latte lạnh.",
+    "label": "GỌI MÓN",
+    "meaning": "Gọi một ly latte lạnh",
+    "icon": "checkin"
+  },
+  {
+    "a": 18.44,
+    "b": 22.19,
+    "lang": "en",
+    "text": "Can I get an iced latte, please?",
+    "label": "BẠN",
+    "meaning": "Cho tôi một ly latte lạnh nhé.",
+    "icon": "checkin"
+  },
+  {
+    "a": 22.19,
+    "b": 29.77,
+    "lang": "vi",
+    "text": "Cho tôi một ly latte lạnh nhé. Can I get là cách gọi món rất thông dụng. Nhớ please để câu nghe lịch sự hơn.",
+    "label": "MẸO GỌI MÓN",
+    "meaning": "Can I get…? = Cho tôi gọi…",
+    "icon": "checkin"
+  },
+  {
+    "a": 29.77,
+    "b": 32.97,
+    "lang": "en",
+    "text": "What size would you like?",
+    "label": "NHÂN VIÊN",
+    "meaning": "Bạn muốn cỡ nào?",
+    "icon": "question"
+  },
+  {
+    "a": 32.97,
+    "b": 39.75,
+    "lang": "vi",
+    "text": "Họ hỏi mình muốn cỡ nào. Nếu không quen tên cỡ ly trên menu, cứ hỏi hoặc chỉ vào cỡ bạn muốn.",
+    "label": "CHỌN CỠ LY",
+    "meaning": "small · medium · large",
+    "icon": "question"
+  },
+  {
+    "a": 39.75,
+    "b": 42.95,
+    "lang": "en",
+    "text": "A medium, please.",
+    "label": "BẠN",
+    "meaning": "Một ly cỡ vừa nhé.",
+    "icon": "checkin"
+  },
+  {
+    "a": 42.95,
+    "b": 49.01,
+    "lang": "vi",
+    "text": "Một ly cỡ vừa nhé. Trong tình huống này, trả lời ngắn như vậy là đủ tự nhiên rồi.",
+    "label": "CHỌN CỠ LY",
+    "meaning": "medium = cỡ vừa",
+    "icon": "checkin"
+  },
+  {
+    "a": 49.01,
+    "b": 52.21,
+    "lang": "en",
+    "text": "For here or to go?",
+    "label": "NHÂN VIÊN",
+    "meaning": "Dùng tại quán hay mang đi?",
+    "icon": "question"
+  },
+  {
+    "a": 52.21,
+    "b": 56.75,
+    "lang": "vi",
+    "text": "Uống ở đây hay mang đi? Mình còn phải đi chơi nên trả lời:",
+    "label": "MANG ĐI",
+    "meaning": "Bạn chọn thế nào?",
+    "icon": "plane"
+  },
+  {
+    "a": 56.75,
+    "b": 59.95,
+    "lang": "en",
+    "text": "To go, please.",
+    "label": "BẠN",
+    "meaning": "Mang đi nhé.",
+    "icon": "plane"
+  },
+  {
+    "a": 59.95,
+    "b": 67.13,
+    "lang": "vi",
+    "text": "Mang đi nhé. Nếu ở Anh, bạn cũng có thể nghe từ takeaway. Còn muốn ngồi tại quán thì nói for here.",
+    "label": "GHI NHỚ",
+    "meaning": "to go = mang đi · for here = tại quán",
+    "icon": "plane"
+  },
+  {
+    "a": 67.13,
+    "b": 70.555,
+    "lang": "en",
+    "text": "That'll be five dollars.",
+    "label": "NHÂN VIÊN",
+    "meaning": "Tổng cộng năm đô.",
+    "icon": "checkin"
+  },
+  {
+    "a": 70.555,
+    "b": 74.775,
+    "lang": "vi",
+    "text": "Tổng cộng năm đô. Nếu muốn trả bằng thẻ, bạn hỏi:",
+    "label": "THANH TOÁN",
+    "meaning": "Trả bằng thẻ được không?",
+    "icon": "checkin"
+  },
+  {
+    "a": 74.775,
+    "b": 77.975,
+    "lang": "en",
+    "text": "Can I pay by card?",
+    "label": "BẠN",
+    "meaning": "Tôi trả bằng thẻ được không?",
+    "icon": "checkin"
+  },
+  {
+    "a": 77.975,
+    "b": 83.475,
+    "lang": "vi",
+    "text": "Tôi trả bằng thẻ được không? Và nếu quầy chưa báo giá, bạn có thể hỏi:",
+    "label": "HỎI GIÁ",
+    "meaning": "Hết bao nhiêu vậy?",
+    "icon": "question"
+  },
+  {
+    "a": 83.475,
+    "b": 86.675,
+    "lang": "en",
+    "text": "How much is that?",
+    "label": "BẠN",
+    "meaning": "Hết bao nhiêu vậy?",
+    "icon": "question"
+  },
+  {
+    "a": 86.675,
+    "b": 95.215,
+    "lang": "vi",
+    "text": "Nhận ly xong mới phát hiện: Ủa, mình gọi cà phê lạnh mà? Đừng chỉ nói mỗi Wrong! Nghe hơi căng. Mình nhẹ nhàng nhắc lại món đã gọi.",
+    "label": "NHẬN NHẦM ĐỒ",
+    "meaning": "Nhắc lại món đã gọi",
+    "icon": "question"
+  },
+  {
+    "a": 95.215,
+    "b": 100.265,
+    "lang": "en",
+    "text": "Excuse me, I ordered an iced latte, but this one is hot.",
+    "label": "BẠN",
+    "meaning": "Xin lỗi, tôi gọi latte lạnh, nhưng ly này lại nóng.",
+    "icon": "checkin"
+  },
+  {
+    "a": 100.265,
+    "b": 104.645,
+    "lang": "vi",
+    "text": "Xin lỗi, tôi gọi latte lạnh, nhưng ly này lại nóng.",
+    "label": "GHI NHỚ",
+    "meaning": "I ordered… = Tôi đã gọi…",
+    "icon": "checkin"
+  },
+  {
+    "a": 104.645,
+    "b": 108.745,
+    "lang": "en",
+    "text": "Sorry about that. I'll make you a new one.",
+    "label": "NHÂN VIÊN",
+    "meaning": "Xin lỗi, tôi sẽ làm lại cho bạn.",
+    "icon": "checkin"
+  },
+  {
+    "a": 108.745,
+    "b": 112.885,
+    "lang": "vi",
+    "text": "Họ xin lỗi và sẽ làm lại. Mình chỉ cần đáp:",
+    "label": "TRẢ LỜI",
+    "meaning": "Đừng quên cảm ơn nhé!",
+    "icon": "check"
+  },
+  {
+    "a": 112.885,
+    "b": 116.085,
+    "lang": "en",
+    "text": "Thank you!",
+    "label": "BẠN",
+    "meaning": "Cảm ơn bạn!",
+    "icon": "check"
+  },
+  {
+    "a": 116.085,
+    "b": 119.285,
+    "lang": "vi",
+    "text": "Nhớ ba câu cứu nguy này nhé.",
+    "label": "ÔN TẬP",
+    "meaning": "Ba câu cần nhớ",
+    "icon": "check"
+  },
+  {
+    "a": 119.285,
+    "b": 123.035,
+    "lang": "en",
+    "text": "Can I get an iced latte, please?",
+    "label": "ÔN TẬP",
+    "meaning": "Cho tôi một ly latte lạnh.",
+    "icon": "check"
+  },
+  {
+    "a": 123.035,
+    "b": 126.235,
+    "lang": "en",
+    "text": "To go, please.",
+    "label": "ÔN TẬP",
+    "meaning": "Mang đi nhé.",
+    "icon": "check"
+  },
+  {
+    "a": 126.235,
+    "b": 129.435,
+    "lang": "en",
+    "text": "Can I pay by card?",
+    "label": "ÔN TẬP",
+    "meaning": "Tôi trả bằng thẻ được không?",
+    "icon": "check"
+  },
+  {
+    "a": 129.435,
+    "b": 134.455,
+    "lang": "vi",
+    "text": "Đến lượt bạn! Muốn gọi một ly latte lạnh, bạn nói thế nào?",
+    "label": "ĐẾN LƯỢT BẠN",
+    "meaning": "Muốn gọi latte lạnh, bạn nói gì?",
+    "icon": "question"
+  },
+  {
+    "a": 134.455,
+    "b": 138.455,
+    "lang": "pause",
+    "text": "",
+    "label": "LUYỆN TẬP",
+    "meaning": "Bạn thử nói trước nhé!",
+    "icon": "question"
+  },
+  {
+    "a": 138.455,
+    "b": 142.205,
+    "lang": "en",
+    "text": "Can I get an iced latte, please?",
+    "label": "ĐÁP ÁN",
+    "meaning": "Cho tôi một ly latte lạnh nhé.",
+    "icon": "check"
+  },
+  {
+    "a": 142.205,
+    "b": 147.545,
+    "lang": "vi",
+    "text": "Nhấn theo dõi để cùng mình học thêm những tình huống dùng được ngay ở video tiếp theo nhé!",
+    "label": "THEO DÕI",
+    "meaning": "Cùng mình học tiếp ở video sau nhé!",
+    "icon": "plane"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "a": 0,
+    "b": 4.37,
+    "group": "intro",
+    "kind": "lesson",
+    "label": "CHÀO BẠN MỚI",
+    "icon": "hand",
+    "lang": "vi",
+    "text": "Hello các con vợ! Hôm nay tiếp tục nói tiếng Anh cùng Cris nhé!",
+    "meaning": "Gặp người mới"
+  },
+  {
+    "a": 4.37,
+    "b": 10.5,
+    "group": "gap-moi",
+    "kind": "lesson",
+    "label": "MỞ LỜI",
+    "icon": "question",
+    "lang": "vi",
+    "text": "Có bao giờ gặp người mới, bạn nói ‘Hello’ rất tự tin… xong hết vốn, hai người đứng nhìn nhau chưa?",
+    "meaning": "Hello xong rồi nói gì?"
+  },
+  {
+    "a": 10.5,
+    "b": 17.99,
+    "group": "muc-tieu",
+    "kind": "lesson",
+    "label": "HÔM NAY CÙNG TẬP",
+    "icon": "check",
+    "lang": "vi",
+    "text": "Hôm nay mình tập chào hỏi, giới thiệu tên, nói mình đến từ đâu và hỏi lại người ta. Cho cuộc trò chuyện có đường đi tiếp nha!",
+    "meaning": "Chào • Tên • Đến từ đâu • Hỏi lại"
+  },
+  {
+    "a": 17.99,
+    "b": 25.08,
+    "group": "boi-canh",
+    "kind": "lesson",
+    "label": "TÌNH HUỐNG",
+    "icon": "checkin",
+    "lang": "vi",
+    "text": "Tưởng tượng bạn vừa nhận phòng khách sạn xong, xuống khu sinh hoạt chung thì gặp Alex. Hai người bắt chuyện thế này.",
+    "meaning": "Gặp Alex ở khách sạn"
+  },
+  {
+    "a": 25.08,
+    "b": 28.13,
+    "group": "alex",
+    "kind": "lesson",
+    "label": "ALEX",
+    "icon": "hand",
+    "lang": "en",
+    "text": "Hi, I’m Alex. What’s your name?",
+    "meaning": "Chào bạn, mình là Alex. Bạn tên gì?"
+  },
+  {
+    "a": 28.13,
+    "b": 30,
+    "group": "cris",
+    "kind": "lesson",
+    "label": "CRIS",
+    "icon": "hand",
+    "lang": "en",
+    "text": "Hi, I’m Cris. Nice to meet you.",
+    "meaning": "Chào bạn, mình là Cris. Rất vui được gặp bạn."
+  }
+]

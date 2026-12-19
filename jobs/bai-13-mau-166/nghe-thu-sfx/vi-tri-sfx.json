@@ -1,0 +1,86 @@
+[
+  {
+    "time": 0.03,
+    "effect": "pop",
+    "peak_dbfs": -23,
+    "duration": 0.14
+  },
+  {
+    "time": 6.13,
+    "effect": "paper",
+    "peak_dbfs": -26,
+    "duration": 0.3
+  },
+  {
+    "time": 23.1,
+    "effect": "paper",
+    "peak_dbfs": -28,
+    "duration": 0.2
+  },
+  {
+    "time": 58.4,
+    "effect": "click",
+    "peak_dbfs": -26,
+    "duration": 0.06
+  },
+  {
+    "time": 96.2,
+    "effect": "page-flip",
+    "peak_dbfs": -24,
+    "duration": 0.32
+  },
+  {
+    "time": 99.25,
+    "effect": "tick",
+    "peak_dbfs": -24,
+    "duration": 0.06
+  },
+  {
+    "time": 101.93,
+    "effect": "tick",
+    "peak_dbfs": -24,
+    "duration": 0.06
+  },
+  {
+    "time": 104.53,
+    "effect": "tick",
+    "peak_dbfs": -24,
+    "duration": 0.06
+  },
+  {
+    "time": 111.36,
+    "effect": "tick",
+    "peak_dbfs": -26,
+    "duration": 0.06
+  },
+  {
+    "time": 112.36,
+    "effect": "tick",
+    "peak_dbfs": -26,
+    "duration": 0.06
+  },
+  {
+    "time": 113.36,
+    "effect": "tick",
+    "peak_dbfs": -26,
+    "duration": 0.06
+  },
+  {
+    "time": 114.36,
+    "effect": "tick",
+    "peak_dbfs": -26,
+    "duration": 0.06
+  },
+  {
+    "time": 115.2,
+    "effect": "ding",
+    "peak_dbfs": -25,
+    "duration": 0.3
+  },
+  {
+    "time": 119.085,
+    "effect": "pop",
+    "peak_dbfs": -27,
+    "duration": 0.14
+  }
+]

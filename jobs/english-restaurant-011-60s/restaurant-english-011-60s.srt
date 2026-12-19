@@ -1,0 +1,69 @@
+1
+00:00:00,350 --> 00:00:02,390
+Let’s order food!
+Cùng luyện gọi món nhé!
+
+2
+00:00:04,100 --> 00:00:05,940
+Welcome!
+Chào mừng bạn!
+
+3
+00:00:06,000 --> 00:00:08,712
+A table for one, please.
+Cho tôi bàn một người nhé.
+
+4
+00:00:09,200 --> 00:00:11,840
+Could I see the menu, please?
+Cho tôi xem thực đơn được không?
+
+5
+00:00:14,200 --> 00:00:16,336
+Are you ready to order?
+Bạn đã sẵn sàng gọi món chưa?
+
+6
+00:00:18,400 --> 00:00:21,424
+I’d like the chicken pasta, please.
+Cho tôi món mì Ý gà nhé.
+
+7
+00:00:25,200 --> 00:00:27,288
+Anything to drink?
+Bạn có muốn uống gì không?
+
+8
+00:00:30,300 --> 00:00:32,964
+A glass of water, please.
+Cho tôi một ly nước nhé.
+
+9
+00:00:35,200 --> 00:00:38,992
+Here you are. Enjoy your meal!
+Món của bạn đây. Chúc ngon miệng!
+
+10
+00:00:40,200 --> 00:00:41,940
+Thank you!
+Cảm ơn bạn!
+
+11
+00:00:42,000 --> 00:00:44,376
+Remember to say please.
+Nhớ thêm please để lịch sự nhé.
+
+12
+00:00:45,500 --> 00:00:48,140
+I’d like the soup, please.
+Cho tôi món súp nhé.
+
+13
+00:00:51,200 --> 00:00:53,192
+What would you like?
+Bạn muốn gọi món gì?
+
+14
+00:00:57,000 --> 00:00:59,640
+I’d like the soup, please.
+Cho tôi món súp nhé.

@@ -1,0 +1,2 @@
+[15:45:51] tạo job: mẫu 009 "Bảng terminal xanh lãi kép", 8s, khung 9:16 (1080×1920), chế độ manual, model sonnet (mẫu 2D) (từ mcp); chữ trên màn vi, guidance bản vi
+[15:45:51] trạng thái → waiting_agent

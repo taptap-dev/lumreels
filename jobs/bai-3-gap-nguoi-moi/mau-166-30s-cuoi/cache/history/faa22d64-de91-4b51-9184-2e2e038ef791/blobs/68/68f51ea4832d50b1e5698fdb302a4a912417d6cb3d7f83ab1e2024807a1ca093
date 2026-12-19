@@ -1,0 +1,251 @@
+<!doctype html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'" data-lumreels-csp="1"><script data-lumreels-csp="1">(function lumreelsGuard() {
+  var W = window, D = Document.prototype, E = Element.prototype, N = Node.prototype, F = DocumentFragment.prototype;
+  var dp = Object.defineProperty, gd = Object.getOwnPropertyDescriptor;
+  var lock = function (o, k, v) { try { dp(o, k, { value: v, writable: false, configurable: false }); } catch (_) { /* bỏ qua */ } };
+  var HTML = 'http://www.w3.org/1999/xhtml';
+  var BAD_TAG = /^(i?frame|frameset|object|embed|portal|fencedframe|base|form)$/i;
+  var DROP = 'iframe,frame,frameset,object,embed,portal,fencedframe,base,form,meta[http-equiv],script[type=speculationrules],'
+    + 'link[rel~=prefetch],link[rel~=prerender],link[rel~=dns-prefetch],link[rel~=preconnect]';
+  var LINK = 'a,area';
+  var RISKY = /<(?:i?frame|frameset|object|embed|portal|fencedframe|base|form|a|area|meta|link|script)[\s/>]/i;
+  // giữ bản gốc: cảnh viết sau có ghi đè prototype cũng không lừa được bộ lọc
+  var nodeType = gd(N, 'nodeType').get, parentNode = gd(N, 'parentNode').get, firstChild = gd(N, 'firstChild').get;
+  var nextSibling = gd(N, 'nextSibling').get, localName = gd(E, 'localName').get, nsURI = gd(E, 'namespaceURI').get;
+  var appendChild = N.appendChild, insertBefore = N.insertBefore, replaceChild = N.replaceChild, removeChild = N.removeChild;
+  var cloneNode = N.cloneNode, matches = E.matches, removeAttr = E.removeAttribute, addEv = EventTarget.prototype.addEventListener;
+  var qsaE = E.querySelectorAll, qsaF = F.querySelectorAll, qsaD = D.querySelectorAll;
+  var createElement = D.createElement, createElementNS = D.createElementNS, createComment = D.createComment;
+  var createFragment = D.createDocumentFragment;
+  var ih = gd(E, 'innerHTML');
+  var armed = new WeakSet();
+  var unTarget = function () { try { removeAttr.call(this, 'target'); } catch (_) { /* bỏ qua */ } };
+  function arm(a) {
+    unTarget.call(a);
+    if (!armed.has(a)) { armed.add(a); addEv.call(a, 'click', unTarget, true); }
+  }
+  function qsa(root, sel) {
+    var k = nodeType.call(root);
+    return k === 1 ? qsaE.call(root, sel) : k === 11 ? qsaF.call(root, sel) : k === 9 ? qsaD.call(root, sel) : [];
+  }
+  function clean(root) {
+    var l = qsa(root, DROP), i, p;
+    for (i = 0; i < l.length; i++) { p = parentNode.call(l[i]); if (p) removeChild.call(p, l[i]); }
+    l = qsa(root, LINK);
+    for (i = 0; i < l.length; i++) arm(l[i]);
+    return root;
+  }
+  /** Nút sắp chèn: thẻ cấm → chú thích rỗng; còn lại gỡ thẻ cấm trong cây con. */
+  function scrub(n) {
+    if (!n || (typeof n !== 'object' && typeof n !== 'function')) return n;
+    var k;
+    try { k = nodeType.call(n); } catch (_) { return n; }
+    if (k === 1) {
+      if (matches.call(n, DROP)) return createComment.call(document, 'lumreels: bỏ thẻ bị chặn');
+      if (matches.call(n, LINK)) arm(n);
+      clean(n);
+    } else if (k === 11 || k === 9) clean(n);
+    return n;
+  }
+  /** Phần tử tách rời cùng loại với ngữ cảnh (để trình duyệt phân tích HTML đúng như ở chỗ thật). */
+  function ctx(el) {
+    var name = 'div', ns = HTML;
+    try {
+      if (el && nodeType.call(el) === 1) { name = localName.call(el); ns = nsURI.call(el) || HTML; }
+      if (name.indexOf('-') >= 0 || BAD_TAG.test(name) || name === 'template') { name = 'div'; ns = HTML; }
+    } catch (_) { name = 'div'; ns = HTML; }
+    return createElementNS.call(document, ns, name);
+  }
+  function parsed(context, html) {
+    var c = ctx(context);
+    ih.set.call(c, html);
+    clean(c);
+    var f = createFragment.call(document), x;
+    while ((x = firstChild.call(c))) appendChild.call(f, x);
+    return f;
+  }
+  var isTemplate = function (el) { try { return localName.call(el) === 'template' && nsURI.call(el) === HTML; } catch (_) { return false; } };
+
+  // ---- điều hướng + popup ----
+  try { navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange) e.preventDefault(); }); } catch (_) { /* bỏ qua */ }
+  lock(W, 'open', function () { return null; });
+  try { dp(HTMLIFrameElement.prototype, 'contentWindow', { get: function () { return null; }, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try { dp(HTMLIFrameElement.prototype, 'contentDocument', { get: function () { return null; }, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try { lock(HTMLFormElement.prototype, 'submit', function () {}); lock(HTMLFormElement.prototype, 'requestSubmit', function () {}); } catch (_) { /* bỏ qua */ }
+  addEv.call(W, 'click', function (e) {
+    var p = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < p.length; i++) if (p[i] && p[i].nodeType === 1 && (p[i].localName === 'a' || p[i].localName === 'area')) arm(p[i]);
+  }, true);
+  addEv.call(W, 'submit', function (e) { e.preventDefault(); }, true);
+
+  // ---- tạo phần tử ----
+  lock(D, 'createElement', function (n, o) {
+    var el = createElement.call(this, BAD_TAG.test(String(n)) ? 'div' : n, o);
+    if (matches.call(el, LINK)) arm(el);
+    return el;
+  });
+  lock(D, 'createElementNS', function (ns, q, o) {
+    var local = String(q).split(':').pop();
+    var el = BAD_TAG.test(local) ? createElementNS.call(this, HTML, 'div') : createElementNS.call(this, ns, q, o);
+    if (matches.call(el, LINK)) arm(el);
+    return el;
+  });
+
+  // ---- chuỗi HTML ----
+  var setInner = function (v) {
+    var s = String(v);
+    if (!RISKY.test(s) || isTemplate(this)) return ih.set.call(this, s);
+    var f = parsed(this, s);
+    ih.set.call(this, '');
+    appendChild.call(this, f);
+  };
+  try { dp(E, 'innerHTML', { get: ih.get, set: setInner, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try {
+    var sih = gd(ShadowRoot.prototype, 'innerHTML');
+    if (sih) {
+      dp(ShadowRoot.prototype, 'innerHTML', {
+        get: sih.get, configurable: false,
+        set: function (v) { var s = String(v); if (!RISKY.test(s)) return sih.set.call(this, s); var f = parsed(this.host, s); sih.set.call(this, ''); appendChild.call(this, f); },
+      });
+    }
+  } catch (_) { /* bỏ qua */ }
+  try {
+    var oh = gd(E, 'outerHTML');
+    dp(E, 'outerHTML', {
+      get: oh.get, configurable: false,
+      set: function (v) {
+        var s = String(v), p = parentNode.call(this);
+        if (!RISKY.test(s) || !p || nodeType.call(p) === 9) return oh.set.call(this, s);
+        replaceChild.call(p, parsed(nodeType.call(p) === 1 ? p : null, s), this);
+      },
+    });
+  } catch (_) { /* bỏ qua */ }
+  var iah = E.insertAdjacentHTML;
+  lock(E, 'insertAdjacentHTML', function (pos, v) {
+    var s = String(v), w = String(pos).toLowerCase(), p = parentNode.call(this);
+    if (!RISKY.test(s)) return iah.call(this, pos, s);
+    if (w === 'afterbegin') return insertBefore.call(this, parsed(this, s), firstChild.call(this));
+    if (w === 'beforeend') return appendChild.call(this, parsed(this, s));
+    if ((w === 'beforebegin' || w === 'afterend') && p && nodeType.call(p) !== 9) {
+      return insertBefore.call(p, parsed(nodeType.call(p) === 1 ? p : null, s), w === 'beforebegin' ? this : nextSibling.call(this));
+    }
+    return iah.call(this, pos, s); // vị trí sai / không có cha: để bản gốc báo lỗi
+  });
+  // setHTMLUnsafe / parseHTMLUnsafe dựng được shadow root khai báo (querySelectorAll không soi vào) → đi đường innerHTML
+  if (E.setHTMLUnsafe) lock(E, 'setHTMLUnsafe', function (v) { setInner.call(this, v); });
+  try { if (ShadowRoot.prototype.setHTMLUnsafe) lock(ShadowRoot.prototype, 'setHTMLUnsafe', function (v) { this.innerHTML = v; }); } catch (_) { /* bỏ qua */ }
+  if (Document.parseHTMLUnsafe) lock(Document, 'parseHTMLUnsafe', function (v) { return new DOMParser().parseFromString(String(v), 'text/html'); });
+  var dw = D.write, dwl = D.writeln, dop = D.open, dex = D.execCommand;
+  var safeHtml = function (s) { if (!RISKY.test(s)) return s; var c = ctx(null); ih.set.call(c, s); clean(c); return ih.get.call(c); };
+  lock(D, 'write', function () { return dw.call(this, safeHtml(Array.prototype.join.call(arguments, ''))); });
+  lock(D, 'writeln', function () { return dwl.call(this, safeHtml(Array.prototype.join.call(arguments, ''))); });
+  lock(D, 'open', function () { return arguments.length > 2 ? null : dop.apply(this, arguments); });
+  if (dex) lock(D, 'execCommand', function (cmd, ui, val) { return /^inserthtml$/i.test(String(cmd)) ? dex.call(this, 'insertText', ui, String(val)) : dex.apply(this, arguments); });
+
+  // ---- chèn nút ----
+  lock(N, 'appendChild', function (n) { var x = scrub(n); appendChild.call(this, x); return n; });
+  lock(N, 'insertBefore', function (n, r) { var x = scrub(n); insertBefore.call(this, x, r); return n; });
+  lock(N, 'replaceChild', function (n, o) { replaceChild.call(this, scrub(n), o); return o; });
+  var wrapArgs = function (proto, names) {
+    names.forEach(function (k) {
+      var f = proto[k];
+      if (typeof f === 'function') lock(proto, k, function () { return f.apply(this, Array.prototype.map.call(arguments, scrub)); });
+    });
+  };
+  wrapArgs(E, ['append', 'prepend', 'before', 'after', 'replaceWith', 'replaceChildren']);
+  wrapArgs(F, ['append', 'prepend', 'replaceChildren']);
+  wrapArgs(D, ['append', 'prepend', 'replaceChildren']);
+  wrapArgs(CharacterData.prototype, ['before', 'after', 'replaceWith']);
+  try { wrapArgs(DocumentType.prototype, ['before', 'after', 'replaceWith']); } catch (_) { /* bỏ qua */ }
+  var iae = E.insertAdjacentElement;
+  lock(E, 'insertAdjacentElement', function (pos, el) { var x = scrub(el); return x === el ? iae.call(this, pos, el) : null; });
+  var R = Range.prototype, rin = R.insertNode, rsc = R.surroundContents, rcc = R.cloneContents, rcf = R.createContextualFragment;
+  lock(R, 'insertNode', function (n) { return rin.call(this, scrub(n)); });
+  lock(R, 'surroundContents', function (n) { var x = scrub(n); return x === n ? rsc.call(this, n) : undefined; });
+  lock(R, 'cloneContents', function () { return clean(rcc.call(this)); });
+  lock(R, 'createContextualFragment', function (s) { return clean(rcf.call(this, s)); });
+
+  // ---- nút từ nơi khác ----
+  lock(N, 'cloneNode', function (deep) { return scrub(cloneNode.call(this, deep)); });
+  var imp = D.importNode, adp = D.adoptNode;
+  lock(D, 'importNode', function (n, deep) { return scrub(imp.call(this, n, deep)); });
+  lock(D, 'adoptNode', function (n) { return scrub(adp.call(this, n)); });
+  var pfs = DOMParser.prototype.parseFromString;
+  lock(DOMParser.prototype, 'parseFromString', function (s, type) { return clean(pfs.call(this, s, type)); });
+  try {
+    var X = XSLTProcessor.prototype, xf = X.transformToFragment, xd = X.transformToDocument;
+    lock(X, 'transformToFragment', function (a, b) { var r = xf.call(this, a, b); return r ? clean(r) : r; });
+    lock(X, 'transformToDocument', function (a) { var r = xd.call(this, a); return r ? clean(r) : r; });
+  } catch (_) { /* bỏ qua */ }
+
+  // ---- lưới cuối: thẻ có sẵn trong HTML tĩnh / đường nào lọt ----
+  try {
+    new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var a = recs[i].addedNodes;
+        for (var j = 0; j < a.length; j++) {
+          var n = a[j];
+          if (nodeType.call(n) !== 1) continue;
+          if (matches.call(n, DROP)) { var p = parentNode.call(n); if (p) removeChild.call(p, n); } else { if (matches.call(n, LINK)) arm(n); clean(n); }
+        }
+        if (recs[i].type === 'attributes' && recs[i].target.nodeType === 1 && matches.call(recs[i].target, LINK)) arm(recs[i].target);
+      }
+    }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['target'] });
+  } catch (_) { /* bỏ qua */ }
+})();</script>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="./lib/fonts/fonts.css"><script src="./lib/vendor/gsap.min.js"></script><script src="./lib/runtime/scene.js"></script><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden}body{font-family:"Nunito",sans-serif;color:#173f31;background:#fbf5e7;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 84px,rgba(106,136,139,.15) 85px,rgba(106,136,139,.15) 87px)}
+#cover{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:20}header{position:absolute;top:108px;left:88px;right:88px;display:flex;align-items:center;justify-content:space-between;color:#174b38}header .brand{display:flex;align-items:center;gap:14px;font-size:22px;letter-spacing:.3px;font-weight:800}header svg{width:53px;height:53px}.signature{font-size:23px;font-weight:700;color:#174b38;opacity:.5;letter-spacing:.1px}.brandline{position:absolute;top:198px;left:88px;right:88px;height:2px;background:#decda8;opacity:.8}
+.stage{position:absolute;top:310px;left:65px;width:950px;text-align:center}.icon{width:218px;height:218px;margin:0 auto 25px;transform-origin:center}.icon svg{width:100%;height:100%;overflow:visible}.context{font-size:38px;line-height:1.25;font-weight:800;margin:10px auto 30px;color:#174b38;max-width:900px}.step{display:inline-block;color:#a54b23;background:#f8dfb0;border-radius:100px;padding:9px 21px;font-size:25px;font-weight:800;letter-spacing:1.1px;margin:0 auto 20px}.bubble{position:relative;width:850px;margin:0 auto;padding:42px 28px 48px;border-radius:40px;background:#17523d;color:#fffaf0;font-weight:900;font-size:78.2px;line-height:1.2;box-shadow:0 12px 0 #dfcfab}.bubble::after{content:'';position:absolute;right:72px;bottom:-31px;width:51px;height:44px;background:#17523d;clip-path:polygon(0 0,100% 0,100% 100%)}.bubble.staff{background:#c86a32}.bubble.staff::after{background:#c86a32;right:auto;left:72px;transform:scaleX(-1)}.speaker{position:absolute;top:-23px;right:30px;background:#f4c65f;color:#143f31;border-radius:99px;padding:8px 16px;font-size:24px;line-height:1;letter-spacing:.2px}.staff .speaker{right:auto;left:30px;background:#194d3a;color:#fff8ea}.vi{font-size:49.4px;line-height:1.25;font-weight:700;margin:52px auto 0;color:#354d3c}.key{display:inline-block;color:#f8d880;transition:none;position:relative}.tip{display:table;margin:34px auto 0;padding:16px 22px;border-radius:14px;font-weight:700;font-size:37.7px;color:#aa5425;background:#f7e5c4;line-height:1.3}.tip strong{color:#174b38}.recap{display:flex;flex-direction:column;gap:26px;width:850px;margin:40px auto 0}.row{border:4px solid #174b38;border-radius:25px;background:#fffaf0;color:#174b38;padding:21px 20px;font-size:42px;font-weight:800;line-height:1.22;box-shadow:0 8px 0 #e9dabe}.prompt{font-size:63px;line-height:1.28;font-weight:900;color:#174b38;margin:24px auto 34px}.count{display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:#f0c36a;color:#174b38;font-size:47px;font-weight:900;margin-top:24px}.visual{position:relative;margin:0 auto}.hook .icon{width:252px;height:252px}.hook .prompt{font-size:76px}.hook .context{font-size:35px}.exercise .prompt{font-size:68px}.ending .prompt{font-size:67px}#progress{position:absolute;bottom:125px;left:88px;width:904px;height:5px;background:#decda8;border-radius:99px;overflow:hidden;opacity:.8}#progress div{height:100%;background:#d77c3d;border-radius:99px;width:0}
+.row{display:flex;align-items:center;gap:22px;text-align:left;background:#fff8e7;border:3px solid #277152;box-shadow:0 8px 0 #bdcfb2,0 14px 18px #174b3820;font-size:43.7px}.row span:nth-child(2){flex:1}.row-num{font-size:25px;color:#174b38;background:#f2c65e;border-radius:16px;padding:10px}.row-arrow{font-size:34px;color:#c86a32}.follow{display:table;margin:38px auto 0;padding:25px 60px;border-radius:999px;background:#c85c30;color:white;font-size:52px;font-weight:900;box-shadow:0 12px 0 #8d3d20}.follow span{margin-right:13px}.follow-note{font-size:30px;color:#37614b;font-weight:700;margin-top:30px}.lesson-group{position:absolute;top:310px;left:65px;width:950px;text-align:center}.lesson-group .bubble{font-size:78.2px}.note{font-size:42px;color:#aa5425;background:#f7e5c4;border-radius:18px;display:table;margin:28px auto 0;padding:16px 22px;max-width:850px;font-weight:800}.cards .row{margin-bottom:24px}.blank{visibility:hidden} </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-fps="30" data-width="1080" data-height="1920"><div id="cover" style="display:none"></div><header><div class="brand"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M68 35c0 18-14 29-34 29-5 0-8 0-12-2L10 68l3-13C8 50 7 43 7 35 7 19 20 9 38 9S68 20 68 35Z" fill="#fff8e7" stroke="#174e39" stroke-width="5" stroke-linejoin="round"/><circle cx="28" cy="34" r="3.6" fill="#174e39"/><circle cx="47" cy="34" r="3.6" fill="#174e39"/><path d="M29 44c4 7 13 7 18 0" stroke="#174e39" stroke-width="4" stroke-linecap="round"/><path d="M55 51 69 23l7 4-14 28-9 5Z" fill="#f3b943" stroke="#174e39" stroke-width="3" stroke-linejoin="round"/></svg><span>MỖI NGÀY MỘT TÌNH HUỐNG</span></div><span class="signature"></span></header><div class="brandline"></div><main class="stage" id="stage"></main><div id="progress"><div></div></div></div><script>
+const icons={
+plane:`<path d="M12 73 44 63 64 16 Q68 7 74 11 Q78 14 76 22 L65 61 94 76 94 85 60 78 51 96 42 96 45 77 19 84Z" fill="#f2c45e" stroke="#174b38" stroke-width="5" stroke-linejoin="round"/>`,
+checkin:`<rect x="9" y="49" width="87" height="38" rx="5" fill="#edb95e" stroke="#174b38" stroke-width="5"/><path d="M9 67h87M27 49V25h40v24" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="37" y="29" width="20" height="15" rx="2" fill="#fff8e7"/><circle cx="79" cy="40" r="9" fill="#e7ac65" stroke="#174b38" stroke-width="4"/><path d="M72 48h14" stroke="#174b38" stroke-width="4"/>`,
+passport:`<rect x="21" y="10" width="61" height="84" rx="8" fill="#176047" stroke="#143f31" stroke-width="5"/><path d="M30 10v84" stroke="#f5ddac" stroke-width="3"/><circle cx="56" cy="49" r="16" fill="none" stroke="#f6c55e" stroke-width="4"/><path d="M40 49h32M56 33c-8 9-8 22 0 32M56 33c8 9 8 22 0 32" fill="none" stroke="#f6c55e" stroke-width="3"/>`,
+hand:`<rect x="40" y="14" width="39" height="54" rx="5" fill="#176047" stroke="#143f31" stroke-width="5"/><circle cx="59" cy="39" r="9" fill="none" stroke="#f6c55e" stroke-width="3"/><path d="M11 79 30 58c4-4 10-1 8 4l-4 7 17 1c5 0 8 4 6 8l-5 10H15Z" fill="#f0bc79" stroke="#174b38" stroke-width="5" stroke-linejoin="round"/>`,
+gate:`<rect x="7" y="23" width="90" height="59" rx="9" fill="#f0c364" stroke="#174b38" stroke-width="5"/><path d="M23 68V38h26v30M71 38v29" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round"/><path d="m61 56 10 11 10-11" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+clock:`<circle cx="53" cy="53" r="39" fill="#fff8e7" stroke="#174b38" stroke-width="6"/><path d="M53 29v25l17 11" fill="none" stroke="#d66d30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+check:`<circle cx="52" cy="52" r="40" fill="#f3c765" stroke="#174b38" stroke-width="5"/><path d="m30 52 15 15 29-32" fill="none" stroke="#174b38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+question:`<circle cx="52" cy="52" r="40" fill="#f3c765" stroke="#174b38" stroke-width="5"/><path d="M41 39c0-15 24-15 24 0 0 10-13 11-13 19M52 73h.1" fill="none" stroke="#174b38" stroke-width="7" stroke-linecap="round"/>`};
+
+// Generated into index.html; every visual state is calculated from the requested time.
+const groups = [{"id":"chao","label":"CÂU CHÀO LÀM QUEN","icon":"hand","kind":"lesson","heading":"","a":0,"b":2.055,"items":[{"a":0,"b":2.055,"lang":"vi","text":"là câu chào làm quen","meaning":"Nice to meet you: Rất vui được gặp bạn"}]},{"id":"song","label":"NƠI ĐANG SỐNG","icon":"checkin","kind":"lesson","heading":"","a":2.055,"b":8.29,"items":[{"a":2.055,"b":4.08,"lang":"en","text":"I live in…","meaning":"Mình sống ở…"},{"a":4.08,"b":8.29,"lang":"vi","text":"dùng để nói nơi đang sống; chưa biết địa danh ở đâu thì hỏi","meaning":"Nói nơi mình đang sống"}]},{"id":"vitri","label":"HỎI ĐỊA ĐIỂM","icon":"question","kind":"lesson","heading":"","a":8.29,"b":10.415,"items":[{"a":8.29,"b":10.415,"lang":"en","text":"Where’s that?","meaning":"Chỗ đó ở đâu vậy?"}]},{"id":"luyen","label":"ĐẾN LƯỢT BẠN","icon":"question","kind":"lesson","heading":"","a":10.415,"b":17.47,"items":[{"a":10.415,"b":13.745,"lang":"vi","text":"Giờ thử nói tên mình, nơi mình đến, rồi thêm","meaning":"Tên bạn • Nơi bạn đến"},{"a":13.745,"b":15.87,"lang":"en","text":"How about you?","meaning":"Còn bạn thì sao?"},{"a":15.87,"b":17.47,"lang":"vi","text":"một lần nữa nha!","meaning":"Hãy thử nói một lần nữa nhé!"}]},{"id":"ket","label":"HẸN GẶP LẠI","icon":"hand","kind":"lesson","heading":"","a":17.47,"b":24,"items":[{"a":17.47,"b":24,"lang":"vi","text":"Hẹn gặp lại các con vợ ở tình huống tiếp theo. Lần tới gặp người mới, mình có chuyện để nói rồi đó!","meaning":"Gặp người mới, mình có chuyện để nói!"}]},{"id":"on","label":"BA CÂU CHÍNH","icon":"check","kind":"recap","heading":"Ba câu nên nhớ","a":24,"b":30,"items":[{"a":24,"b":26,"lang":"en","text":"Hi, I’m [tên].","meaning":""},{"a":26,"b":28,"lang":"en","text":"I’m from [địa điểm].","meaning":""},{"a":28,"b":30,"lang":"en","text":"How about you?","meaning":""}]}];
+const duration = 30;
+const stage = document.getElementById('stage');
+stage.style.display = 'none';
+const root = document.getElementById('root');
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1-x, 3); }
+const nodes = groups.map(g => {
+  const el = document.createElement('section'); el.className = 'lesson-group';
+  el.innerHTML = `<div class="icon"><svg viewBox="0 0 104 104">${icons[g.icon]}</svg></div><div class="step">${esc(g.label)}</div><div class="content"></div>`;
+  root.appendChild(el); return {el, content: el.querySelector('.content')};
+});
+function render(t) {
+  document.querySelector('#progress div').style.width = (100*t/duration)+'%';
+  groups.forEach((g,i) => {
+    const node=nodes[i], active=t>=g.a && t<g.b;
+    node.el.style.display=active?'block':'none'; if(!active)return;
+    const local=t-g.a, p=ease(local/.5); node.el.style.opacity=p;
+    node.el.querySelector('.icon').style.transform=`scale(${.85+.15*p})`;
+    const item=g.items.filter(x=>x.a<=t).at(-1)||g.items[0];
+    const english=g.items.filter(x=>x.lang==='en'&&x.a<=t), last=english.at(-1);
+    let h='';
+    if(g.kind==='recap') {
+      h=`<div class="context">${esc(g.heading)}</div><div class="cards">`+english.map((e,j)=>`<div class="row" style="opacity:${ease((t-e.a)/.4)};transform:translateX(${(1-ease((t-e.a)/.4))*(j%2?45:-45)}px)"><span class="row-num">${String(j+1).padStart(2,'0')}</span><span>${esc(e.text)}</span><span class="row-arrow">›</span></div>`).join('')+'</div>';
+    } else if(g.kind==='follow') {
+      h=`<div class="prompt">${esc(g.heading)}</div><div class="follow" style="opacity:${ease((local-1)/.5)}">＋ Theo dõi</div>`;
+    } else if(g.kind==='practice') {
+      const left=Math.max(1,Math.ceil(item.b-t));
+      h=`<div class="prompt">${esc(item.meaning)}</div>${item.lang==='pause'?`<div class="count">${left}</div>`:''}`;
+    } else if(last) {
+      const q=ease((t-last.a)/.45);
+      h=`<div class="bubble" style="opacity:${q};transform:translateX(${(1-q)*45}px)">${esc(last.text)}</div><div class="vi" style="opacity:${ease((t-last.a-1)/.4)}">${esc(last.meaning)}</div>`;
+      if(item.lang==='vi' && item.meaning) h+=`<div class="note" style="opacity:${ease((t-item.a)/.45)}">${esc(item.meaning)}</div>`;
+    } else h=`<div class="prompt">${esc(item.meaning)}</div>`;
+    // Updating content does not replay the animation: transforms/opacity depend only on timestamps.
+    node.content.innerHTML=h;
+  });
+}
+VideoScene.define({duration, fps:30, width:1080, height:1920, render(t){render(t)}});
+</script></body></html>

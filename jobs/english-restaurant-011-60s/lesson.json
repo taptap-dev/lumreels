@@ -1,0 +1,112 @@
+[
+  {
+    "start": 0,
+    "end": 4,
+    "label": "BƯỚC VÀO NHÀ HÀNG",
+    "role": "HỌC QUA TÌNH HUỐNG",
+    "en": "Let’s order food!",
+    "vi": "Cùng luyện gọi món bằng tiếng Anh.",
+    "tip": "Nghe hội thoại, rồi đến lượt bạn.",
+    "kind": "exterior"
+  },
+  {
+    "start": 4,
+    "end": 9,
+    "label": "01 · CHỌN CHỖ NGỒI",
+    "role": "KHÁCH",
+    "en": "A table for one, please.",
+    "vi": "Cho tôi bàn một người nhé.",
+    "tip": "a table for one = bàn cho một người",
+    "kind": "dining"
+  },
+  {
+    "start": 9,
+    "end": 14,
+    "label": "02 · XIN THỰC ĐƠN",
+    "role": "KHÁCH",
+    "en": "Could I see the menu, please?",
+    "vi": "Cho tôi xem thực đơn được không?",
+    "tip": "Could I…? = Tôi có thể… không?",
+    "kind": "menu"
+  },
+  {
+    "start": 14,
+    "end": 18,
+    "label": "03 · SẴN SÀNG CHƯA?",
+    "role": "NHÂN VIÊN",
+    "en": "Are you ready to order?",
+    "vi": "Bạn đã sẵn sàng gọi món chưa?",
+    "tip": "ready to order = sẵn sàng gọi món",
+    "kind": "dining"
+  },
+  {
+    "start": 18,
+    "end": 25,
+    "label": "04 · GỌI MÓN CHÍNH",
+    "role": "KHÁCH",
+    "en": "I’d like the chicken pasta, please.",
+    "vi": "Cho tôi món mì Ý gà nhé.",
+    "tip": "I’d like = I would like · Tôi muốn gọi…",
+    "kind": "order"
+  },
+  {
+    "start": 25,
+    "end": 30,
+    "label": "05 · CHỌN ĐỒ UỐNG",
+    "role": "NHÂN VIÊN",
+    "en": "Anything to drink?",
+    "vi": "Bạn có muốn uống gì không?",
+    "tip": "Nhìn hình và chọn đồ uống của bạn.",
+    "kind": "drinks"
+  },
+  {
+    "start": 30,
+    "end": 35,
+    "label": "06 · XIN MỘT LY NƯỚC",
+    "role": "KHÁCH",
+    "en": "A glass of water, please.",
+    "vi": "Cho tôi một ly nước nhé.",
+    "tip": "a glass of water = một ly nước",
+    "kind": "pour"
+  },
+  {
+    "start": 35,
+    "end": 40,
+    "label": "07 · MÓN ĂN ĐÃ ĐẾN",
+    "role": "NHÂN VIÊN",
+    "en": "Here you are. Enjoy your meal!",
+    "vi": "Món của bạn đây. Chúc ngon miệng!",
+    "tip": "Enjoy your meal! = Chúc ngon miệng!",
+    "kind": "serve"
+  },
+  {
+    "start": 40,
+    "end": 45,
+    "label": "08 · CẢM ƠN",
+    "role": "KHÁCH",
+    "en": "Thank you!",
+    "vi": "Cảm ơn bạn!",
+    "tip": "Thêm please khi gọi món, thank you khi nhận món.",
+    "kind": "thanks"
+  },
+  {
+    "start": 45,
+    "end": 51,
+    "label": "GHÉP CÂU CỦA BẠN",
+    "role": "GHI NHỚ",
+    "en": "I’d like + món ăn + please.",
+    "vi": "Tôi muốn gọi… / Cho tôi… nhé.",
+    "tip": "Đổi món ăn để tạo một câu mới.",
+    "kind": "formula"
+  },
+  {
+    "start": 51,
+    "end": 60,
+    "label": "ĐẾN LƯỢT BẠN",
+    "role": "LUYỆN NÓI",
+    "en": "What would you like?",
+    "vi": "Bạn muốn gọi món gì?",
+    "tip": "Hãy gọi món súp bằng tiếng Anh.",
+    "kind": "practice"
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "t": 0.35,
+    "text": "Let’s order food!",
+    "role": "n",
+    "voice": "en-US-JennyNeural",
+    "duration": 2.04
+  },
+  {
+    "t": 4.1,
+    "text": "Welcome!",
+    "role": "w",
+    "voice": "en-US-AriaNeural",
+    "duration": 1.84
+  },
+  {
+    "t": 6.0,
+    "text": "A table for one, please.",
+    "role": "c",
+    "voice": "en-US-GuyNeural",
+    "duration": 2.712
+  },
+  {
+    "t": 9.2,
+    "text": "Could I see the menu, please?",
+    "role": "c",
+    "voice": "en-US-GuyNeural",
+    "duration": 2.64
+  },
+  {
+    "t": 14.2,
+    "text": "Are you ready to order?",
+    "role": "w",
+    "voice": "en-US-AriaNeural",
+    "duration": 2.136
+  },
+  {
+    "t": 18.4,
+    "text": "I’d like the chicken pasta, please.",
+    "role": "c",
+    "voice": "en-US-GuyNeural",
+    "duration": 3.024
+  },
+  {
+    "t": 25.2,
+    "text": "Anything to drink?",
+    "role": "w",
+    "voice": "en-US-AriaNeural",
+    "duration": 2.088
+  },
+  {
+    "t": 30.3,
+    "text": "A glass of water, please.",
+    "role": "c",
+    "voice": "en-US-GuyNeural",
+    "duration": 2.664
+  },
+  {
+    "t": 35.2,
+    "text": "Here you are. Enjoy your meal!",
+    "role": "w",
+    "voice": "en-US-AriaNeural",
+    "duration": 3.792
+  },
+  {
+    "t": 40.2,
+    "text": "Thank you!",
+    "role": "c",
+    "voice": "en-US-GuyNeural",
+    "duration": 1.7399791666666666
+  },
+  {
+    "t": 42.0,
+    "text": "Remember to say please.",
+    "role": "n",
+    "voice": "en-US-JennyNeural",
+    "duration": 2.376
+  },
+  {
+    "t": 45.5,
+    "text": "I’d like the soup, please.",
+    "role": "c",
+    "voice": "en-US-GuyNeural",
+    "duration": 2.64
+  },
+  {
+    "t": 51.2,
+    "text": "What would you like?",
+    "role": "w",
+    "voice": "en-US-AriaNeural",
+    "duration": 1.992
+  },
+  {
+    "t": 53.7,
+    "text": "Your turn.",
+    "role": "n",
+    "voice": "en-US-JennyNeural",
+    "duration": 1.872,
+    "enabled": false
+  },
+  {
+    "t": 57.0,
+    "text": "I’d like the soup, please.",
+    "role": "c",
+    "voice": "en-US-GuyNeural",
+    "duration": 2.64
+  }
+]

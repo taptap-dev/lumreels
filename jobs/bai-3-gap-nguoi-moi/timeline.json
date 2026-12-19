@@ -1,0 +1,789 @@
+[
+  {
+    "section": "MỞ ĐẦU — HELLO XONG RỒI SAO NỮA?",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Hello các con vợ! Hôm nay tiếp tục nói tiếng Anh cùng Cris nhé!",
+    "meaning": "",
+    "a": 0,
+    "b": 4.37
+  },
+  {
+    "section": "MỞ ĐẦU — HELLO XONG RỒI SAO NỮA?",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Có bao giờ gặp người mới, bạn nói ‘Hello’ rất tự tin… xong hết vốn, hai người đứng nhìn nhau chưa?",
+    "meaning": "",
+    "a": 4.37,
+    "b": 10.5
+  },
+  {
+    "section": "MỞ ĐẦU — HELLO XONG RỒI SAO NỮA?",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Hôm nay mình tập chào hỏi, giới thiệu tên, nói mình đến từ đâu và hỏi lại người ta. Cho cuộc trò chuyện có đường đi tiếp nha!",
+    "meaning": "",
+    "a": 10.5,
+    "b": 17.99
+  },
+  {
+    "section": "HỘI THOẠI MẪU — MỘT CUỘC LÀM QUEN NGẮN",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Tưởng tượng bạn vừa nhận phòng khách sạn xong, xuống khu sinh hoạt chung thì gặp Alex. Hai người bắt chuyện thế này.",
+    "meaning": "",
+    "a": 17.99,
+    "b": 25.08
+  },
+  {
+    "section": "HỘI THOẠI MẪU — MỘT CUỘC LÀM QUEN NGẮN",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "Hi, I’m Alex. What’s your name?",
+    "meaning": "Chào bạn, mình là Alex. Bạn tên gì?",
+    "a": 25.08,
+    "b": 28.13
+  },
+  {
+    "section": "HỘI THOẠI MẪU — MỘT CUỘC LÀM QUEN NGẮN",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Hi, I’m Cris. Nice to meet you.",
+    "meaning": "Chào bạn, mình là Cris. Rất vui được gặp bạn.",
+    "a": 28.13,
+    "b": 31.155
+  },
+  {
+    "section": "HỘI THOẠI MẪU — MỘT CUỘC LÀM QUEN NGẮN",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "Nice to meet you too. Where are you from?",
+    "meaning": "Mình cũng rất vui được gặp bạn. Bạn đến từ đâu?",
+    "a": 31.155,
+    "b": 34.73
+  },
+  {
+    "section": "HỘI THOẠI MẪU — MỘT CUỘC LÀM QUEN NGẮN",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I’m from Vietnam. How about you?",
+    "meaning": "Mình đến từ Việt Nam. Còn bạn thì sao?",
+    "a": 34.73,
+    "b": 37.905
+  },
+  {
+    "section": "HỘI THOẠI MẪU — MỘT CUỘC LÀM QUEN NGẮN",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "I’m from Canada.",
+    "meaning": "Mình đến từ Canada.",
+    "a": 37.905,
+    "b": 40.255
+  },
+  {
+    "section": "HỘI THOẠI MẪU — MỘT CUỘC LÀM QUEN NGẮN",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Đấy! Có tên, có quê quán, hai bên đều được nói. Mình đã vượt qua vòng ‘Hello rồi đứng cười’!",
+    "meaning": "",
+    "a": 40.255,
+    "b": 46.465
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Muốn chào và giới thiệu tên, bạn nói:",
+    "meaning": "",
+    "a": 46.465,
+    "b": 49.315
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Hi, I’m Cris.",
+    "meaning": "",
+    "a": 49.315,
+    "b": 51.465
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Chào bạn, mình là Cris.",
+    "meaning": "",
+    "a": 51.465,
+    "b": 53.675
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Thay Cris bằng tên của bạn là dùng được ngay.",
+    "meaning": "",
+    "a": 53.675,
+    "b": 56.765
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "My name is…",
+    "meaning": "",
+    "a": 56.765,
+    "b": 58.915
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "cũng đúng, nhưng hôm nay cứ chọn một cách cho dễ nhớ nha.",
+    "meaning": "",
+    "a": 58.915,
+    "b": 62.805
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Khi người ta hỏi:",
+    "meaning": "",
+    "a": 62.805,
+    "b": 64.405
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Where are you from?",
+    "meaning": "",
+    "a": 64.405,
+    "b": 66.63
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Bạn đến từ đâu?",
+    "meaning": "",
+    "a": 66.63,
+    "b": 68.28
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Bạn có thể trả lời:",
+    "meaning": "",
+    "a": 68.28,
+    "b": 70.33
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I’m from Vietnam.",
+    "meaning": "",
+    "a": 70.33,
+    "b": 72.805
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Mình đến từ Việt Nam.",
+    "meaning": "",
+    "a": 72.805,
+    "b": 74.775
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Bạn cũng có thể nói tên thành phố, chẳng hạn",
+    "meaning": "",
+    "a": 74.775,
+    "b": 77.705
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I’m from Hanoi.",
+    "meaning": "",
+    "a": 77.705,
+    "b": 79.98
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Nếu người kia chưa biết Hà Nội ở đâu thì thêm:",
+    "meaning": "",
+    "a": 79.98,
+    "b": 83.23
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "It’s in Vietnam.",
+    "meaning": "",
+    "a": 83.23,
+    "b": 85.68
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Thành phố đó ở Việt Nam.",
+    "meaning": "",
+    "a": 85.68,
+    "b": 87.89
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Trả lời xong, mình hỏi lại:",
+    "meaning": "",
+    "a": 87.89,
+    "b": 90.18
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "How about you?",
+    "meaning": "",
+    "a": 90.18,
+    "b": 92.305
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Còn bạn thì sao?",
+    "meaning": "",
+    "a": 92.305,
+    "b": 94.115
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Ghép lại nhé:",
+    "meaning": "",
+    "a": 94.115,
+    "b": 95.715
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I’m from Vietnam. How about you?",
+    "meaning": "",
+    "a": 95.715,
+    "b": 98.89
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Vừa trả lời, vừa cho người ta cơ hội chia sẻ. Cuộc trò chuyện là chuyền bóng, mình đừng ôm bóng chạy về nhà nha!",
+    "meaning": "",
+    "a": 98.89,
+    "b": 106.22
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Còn khi mới làm quen, bạn có thể nói",
+    "meaning": "",
+    "a": 106.22,
+    "b": 109.31
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Nice to meet you.",
+    "meaning": "",
+    "a": 109.31,
+    "b": 111.61
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Rất vui được gặp bạn. Nếu người ta nói trước, mình đáp",
+    "meaning": "",
+    "a": 111.61,
+    "b": 115.34
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Nice to meet you too.",
+    "meaning": "",
+    "a": 115.34,
+    "b": 117.79
+  },
+  {
+    "section": "GIẢI THÍCH — BA MẪU CÂU DÙNG NGAY",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Mình cũng vậy.",
+    "meaning": "",
+    "a": 117.79,
+    "b": 119.39
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Nhưng làm quen ngoài đời thì đâu phải ai cũng nói đúng kịch bản của Cris. Có người sẽ hỏi thêm:",
+    "meaning": "",
+    "a": 119.39,
+    "b": 125.36
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "Where do you live now?",
+    "meaning": "Hiện tại bạn sống ở đâu?",
+    "a": 125.36,
+    "b": 127.76
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Câu này hỏi nơi đang sống. Ví dụ bạn quê Hà Nội nhưng hiện sống ở Đà Nẵng, thì trả lời theo nơi đang sống nhé:",
+    "meaning": "",
+    "a": 127.76,
+    "b": 134.45
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I live in Da Nang. How about you?",
+    "meaning": "Mình sống ở Đà Nẵng. Còn bạn thì sao?",
+    "a": 134.45,
+    "b": 137.725
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "I live in Toronto.",
+    "meaning": "Mình sống ở Toronto.",
+    "a": 137.725,
+    "b": 140.4
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Thấy chưa, câu",
+    "meaning": "",
+    "a": 140.4,
+    "b": 142.21
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "How about you?",
+    "meaning": "",
+    "a": 142.21,
+    "b": 144.335
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "lại dùng được rồi! Trong đoạn này,",
+    "meaning": "",
+    "a": 144.335,
+    "b": 146.945
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I’m from…",
+    "meaning": "",
+    "a": 146.945,
+    "b": 148.87
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "nói mình đến từ đâu;",
+    "meaning": "",
+    "a": 148.87,
+    "b": 150.76
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I live in…",
+    "meaning": "",
+    "a": 150.76,
+    "b": 152.785
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 1 — HỌ HỎI NƠI ĐANG SỐNG",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "nói nơi mình đang sống.",
+    "meaning": "",
+    "a": 152.785,
+    "b": 154.595
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 2 — NGHE TÊN NƠI ĐÓ MÀ CHƯA BIẾT Ở ĐÂU",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Còn nếu người ta nói tên một thành phố mà bạn chưa biết thì sao? Đừng vội gật như thể mình có nguyên căn hộ ở đó nha.",
+    "meaning": "",
+    "a": 154.595,
+    "b": 161.685
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 2 — NGHE TÊN NƠI ĐÓ MÀ CHƯA BIẾT Ở ĐÂU",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "I’m from Bristol.",
+    "meaning": "Mình đến từ Bristol.",
+    "a": 161.685,
+    "b": 164.01
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 2 — NGHE TÊN NƠI ĐÓ MÀ CHƯA BIẾT Ở ĐÂU",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Where’s that?",
+    "meaning": "Chỗ đó ở đâu vậy?",
+    "a": 164.01,
+    "b": 166.135
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 2 — NGHE TÊN NƠI ĐÓ MÀ CHƯA BIẾT Ở ĐÂU",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "It’s in England.",
+    "meaning": "Thành phố đó ở Anh.",
+    "a": 166.135,
+    "b": 168.485
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 2 — NGHE TÊN NƠI ĐÓ MÀ CHƯA BIẾT Ở ĐÂU",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Where’s that?",
+    "meaning": "",
+    "a": 168.485,
+    "b": 170.61
+  },
+  {
+    "section": "BIẾN THỂ THỰC TẾ 2 — NGHE TÊN NƠI ĐÓ MÀ CHƯA BIẾT Ở ĐÂU",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Chỗ đó ở đâu vậy? Hỏi một câu ngắn là mình hiểu thêm, người ta cũng có chuyện để kể tiếp.",
+    "meaning": "",
+    "a": 170.61,
+    "b": 176.5
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Rồi, giờ các con vợ vào vai chính nhé! Alex hỏi, bạn trả lời bằng thông tin của mình. Mỗi lượt có năm giây. Cứ nói ra thành tiếng nha!",
+    "meaning": "",
+    "a": 176.5,
+    "b": 185.75
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "Hi, I’m Alex. What’s your name?",
+    "meaning": "",
+    "a": 185.75,
+    "b": 188.8
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "",
+    "lang": "pause",
+    "text": "",
+    "meaning": "Chào lại và giới thiệu tên của bạn.",
+    "duration": 5,
+    "a": 188.8,
+    "b": 193.8
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Ví dụ, nếu là Cris thì mình nói:",
+    "meaning": "",
+    "a": 193.8,
+    "b": 196.49
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Hi, I’m Cris. Nice to meet you.",
+    "meaning": "",
+    "a": 196.49,
+    "b": 199.515
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "Nice to meet you too. Where are you from?",
+    "meaning": "",
+    "a": 199.515,
+    "b": 203.09
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "",
+    "lang": "pause",
+    "text": "",
+    "meaning": "Nói bạn đến từ đâu, rồi hỏi “Còn bạn thì sao?”.",
+    "duration": 5,
+    "a": 203.09,
+    "b": 208.09
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I’m from Vietnam. How about you?",
+    "meaning": "",
+    "a": 208.09,
+    "b": 211.265
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "I’m from Bristol.",
+    "meaning": "",
+    "a": 211.265,
+    "b": 213.59
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "",
+    "lang": "pause",
+    "text": "",
+    "meaning": "Giả sử bạn chưa biết Bristol ở đâu. Hãy hỏi lại vị trí.",
+    "duration": 5,
+    "a": 213.59,
+    "b": 218.59
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Where’s that?",
+    "meaning": "",
+    "a": 218.59,
+    "b": 220.715
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "ALEX",
+    "lang": "en",
+    "text": "It’s in England.",
+    "meaning": "",
+    "a": 220.715,
+    "b": 223.065
+  },
+  {
+    "section": "LUYỆN NÓI — BẠN VÀO VAI CHÍNH",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Đấy, mình đã tiếp tục được cuộc trò chuyện rồi! Nếu chưa kịp trả lời thì tua lại, thử thêm một lượt nha.",
+    "meaning": "",
+    "a": 223.065,
+    "b": 229.435
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Trước khi đi, mình bỏ túi ba câu chính:",
+    "meaning": "",
+    "a": 229.435,
+    "b": 232.285
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Giới thiệu tên:",
+    "meaning": "",
+    "a": 232.285,
+    "b": 233.885
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Hi, I’m Cris.",
+    "meaning": "",
+    "a": 233.885,
+    "b": 236.035
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Nói mình đến từ đâu:",
+    "meaning": "",
+    "a": 236.035,
+    "b": 237.765
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I’m from Vietnam.",
+    "meaning": "",
+    "a": 237.765,
+    "b": 240.24
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Hỏi lại người kia:",
+    "meaning": "",
+    "a": 240.24,
+    "b": 241.84
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "How about you?",
+    "meaning": "",
+    "a": 241.84,
+    "b": 243.965
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Còn",
+    "meaning": "",
+    "a": 243.965,
+    "b": 245.565
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Nice to meet you",
+    "meaning": "",
+    "a": 245.565,
+    "b": 247.865
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "là câu chào làm quen;",
+    "meaning": "",
+    "a": 247.865,
+    "b": 249.835
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "I live in…",
+    "meaning": "",
+    "a": 249.835,
+    "b": 251.86
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "dùng để nói nơi đang sống; chưa biết địa danh ở đâu thì hỏi",
+    "meaning": "",
+    "a": 251.86,
+    "b": 256.07
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "Where’s that?",
+    "meaning": "",
+    "a": 256.07,
+    "b": 258.195
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Giờ thử nói tên mình, nơi mình đến, rồi thêm",
+    "meaning": "",
+    "a": 258.195,
+    "b": 261.525
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "en",
+    "text": "How about you?",
+    "meaning": "",
+    "a": 261.525,
+    "b": 263.65
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "một lần nữa nha!",
+    "meaning": "",
+    "a": 263.65,
+    "b": 265.25
+  },
+  {
+    "section": "TỔNG HỢP CUỐI BÀI — NHỚ BA CÂU TRƯỚC",
+    "speaker": "CRIS",
+    "lang": "vi",
+    "text": "Hẹn gặp lại các con vợ ở tình huống tiếp theo. Lần tới gặp người mới, mình có chuyện để nói rồi đó!",
+    "meaning": "",
+    "a": 265.25,
+    "b": 271.78
+  },
+  {
+    "section": "TỔNG KẾT",
+    "speaker": "",
+    "lang": "end",
+    "text": "",
+    "meaning": "Hi, I’m…  •  I’m from…  •  How about you?",
+    "duration": 6,
+    "a": 271.78,
+    "b": 277.78
+  }
+]

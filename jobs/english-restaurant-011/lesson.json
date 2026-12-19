@@ -1,0 +1,79 @@
+[
+  {
+    "start": 0,
+    "end": 3,
+    "label": "TIẾNG ANH THỰC TẾ",
+    "role": "BÀI HỌC 01",
+    "en": "Let’s order food!",
+    "vi": "Tự tin gọi món bằng tiếng Anh",
+    "tip": "Nghe mẫu, rồi thử nói theo nhé!",
+    "say": "Let's order food.",
+    "voice": "en-US-AriaNeural"
+  },
+  {
+    "start": 3,
+    "end": 7,
+    "label": "01 / BẮT ĐẦU GỌI MÓN",
+    "role": "NHÂN VIÊN",
+    "en": "Are you ready\nto order?",
+    "vi": "Bạn đã sẵn sàng gọi món chưa?",
+    "tip": "ready to order = sẵn sàng gọi món",
+    "say": "Are you ready to order?",
+    "voice": "en-US-AriaNeural"
+  },
+  {
+    "start": 7,
+    "end": 13,
+    "label": "02 / GỌI MÓN CHÍNH",
+    "role": "BẠN",
+    "en": "I’d like the\nchicken pasta,\nplease.",
+    "vi": "Cho tôi món mì Ý gà nhé.",
+    "tip": "I’d like = I would like · Tôi muốn gọi…",
+    "say": "I'd like the chicken pasta, please.",
+    "voice": "en-US-GuyNeural"
+  },
+  {
+    "start": 13,
+    "end": 17,
+    "label": "03 / GỌI ĐỒ UỐNG",
+    "role": "NHÂN VIÊN",
+    "en": "Anything\nto drink?",
+    "vi": "Bạn có muốn uống gì không?",
+    "tip": "to drink = để uống",
+    "say": "Anything to drink?",
+    "voice": "en-US-AriaNeural"
+  },
+  {
+    "start": 17,
+    "end": 22,
+    "label": "04 / TRẢ LỜI LỊCH SỰ",
+    "role": "BẠN",
+    "en": "A glass of water,\nplease.",
+    "vi": "Cho tôi một ly nước nhé.",
+    "tip": "Thêm please để lời đề nghị lịch sự hơn.",
+    "say": "A glass of water, please.",
+    "voice": "en-US-GuyNeural"
+  },
+  {
+    "start": 22,
+    "end": 26,
+    "label": "GHI NHỚ MẪU CÂU",
+    "role": "CÔNG THỨC GỌI MÓN",
+    "en": "I’d like + món ăn\n+ please.",
+    "vi": "Tôi muốn gọi… / Cho tôi… nhé.",
+    "tip": "Ví dụ · I’d like the soup, please.",
+    "say": "I'd like the soup, please.",
+    "voice": "en-US-GuyNeural"
+  },
+  {
+    "start": 26,
+    "end": 30,
+    "label": "ĐẾN LƯỢT BẠN",
+    "role": "THỬ GỌI MÓN SÚP",
+    "en": "I’d like\n________,\nplease.",
+    "vi": "Bạn sẽ nói thế nào?",
+    "tip": "Gợi ý · the soup = món súp",
+    "say": "Your turn. Order the soup.",
+    "voice": "en-US-AriaNeural"
+  }
+]

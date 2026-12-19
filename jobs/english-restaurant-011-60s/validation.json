@@ -1,0 +1,12 @@
+{
+  "duration_seconds": 60,
+  "video_frames": 1800,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "audio_correlation": 0.99998,
+  "practice_voice_pause_seconds": 3.75,
+  "script_checks": 13,
+  "tracked_changes": ""
+}

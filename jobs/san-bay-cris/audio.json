@@ -1,0 +1,174 @@
+[
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/00-00.wav",
+      "duration": 5.12,
+      "text": "Hello các con vợ! Tới sân bay rồi mà tìm hoài không thấy quầy check-in. Giờ hỏi sao đây?",
+      "lang": "vi"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/01-00.wav",
+      "duration": 2.3,
+      "text": "Where is the check-in counter?",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/01-01.wav",
+      "duration": 3.52,
+      "text": "Quầy làm thủ tục ở đâu? Check-in counter là quầy làm thủ tục nha.",
+      "lang": "vi"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/02-00.wav",
+      "duration": 0.8,
+      "text": "Nhân viên hỏi:",
+      "lang": "vi"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/02-01.wav",
+      "duration": 2.075,
+      "text": "Can I see your passport?",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/02-02.wav",
+      "duration": 2.08,
+      "text": "Tức là cho tôi xem hộ chiếu được không?",
+      "lang": "vi"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/03-00.wav",
+      "duration": 1.6,
+      "text": "Mình đưa hộ chiếu và nói:",
+      "lang": "vi"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/03-01.wav",
+      "duration": 1.55,
+      "text": "Here you go.",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/03-02.wav",
+      "duration": 0.88,
+      "text": "Của bạn đây.",
+      "lang": "vi"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/04-00.wav",
+      "duration": 1.6,
+      "text": "Tìm cửa số mười hai thì hỏi:",
+      "lang": "vi"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/04-01.wav",
+      "duration": 2.0,
+      "text": "Where is gate twelve?",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/04-02.wav",
+      "duration": 1.44,
+      "text": "Gate là cửa ra máy bay.",
+      "lang": "vi"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/05-00.wav",
+      "duration": 2.0,
+      "text": "Muốn hỏi giờ lên máy bay, nói:",
+      "lang": "vi"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/05-01.wav",
+      "duration": 2.3,
+      "text": "What time does boarding start?",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/05-02.wav",
+      "duration": 1.6,
+      "text": "Mấy giờ bắt đầu lên máy bay?",
+      "lang": "vi"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/06-00.wav",
+      "duration": 1.36,
+      "text": "Ôn lại các câu vừa học.",
+      "lang": "vi"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/06-01.wav",
+      "duration": 2.3,
+      "text": "Where is the check-in counter?",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/06-02.wav",
+      "duration": 2.075,
+      "text": "Can I see your passport?",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/06-03.wav",
+      "duration": 1.55,
+      "text": "Here you go.",
+      "lang": "en"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/07-00.wav",
+      "duration": 2.0,
+      "text": "Where is gate twelve?",
+      "lang": "en"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/07-01.wav",
+      "duration": 2.3,
+      "text": "What time does boarding start?",
+      "lang": "en"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/08-00.wav",
+      "duration": 3.04,
+      "text": "Tới lượt bạn! Muốn tìm cửa số mười hai, bạn hỏi thế nào?",
+      "lang": "vi"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/09-00.wav",
+      "duration": 1.12,
+      "text": "Bạn có thể nói:",
+      "lang": "vi"
+    },
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/09-01.wav",
+      "duration": 2.0,
+      "text": "Where is gate twelve?",
+      "lang": "en"
+    }
+  ],
+  [
+    {
+      "file": "/workspace/lumreels/jobs/san-bay-cris/10-00.wav",
+      "duration": 1.44,
+      "text": "Hẹn gặp lại cùng Cris!",
+      "lang": "vi"
+    }
+  ]
+]

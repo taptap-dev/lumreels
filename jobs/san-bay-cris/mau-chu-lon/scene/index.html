@@ -1,0 +1,226 @@
+<!doctype html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'" data-lumreels-csp="1"><script data-lumreels-csp="1">(function lumreelsGuard() {
+  var W = window, D = Document.prototype, E = Element.prototype, N = Node.prototype, F = DocumentFragment.prototype;
+  var dp = Object.defineProperty, gd = Object.getOwnPropertyDescriptor;
+  var lock = function (o, k, v) { try { dp(o, k, { value: v, writable: false, configurable: false }); } catch (_) { /* bỏ qua */ } };
+  var HTML = 'http://www.w3.org/1999/xhtml';
+  var BAD_TAG = /^(i?frame|frameset|object|embed|portal|fencedframe|base|form)$/i;
+  var DROP = 'iframe,frame,frameset,object,embed,portal,fencedframe,base,form,meta[http-equiv],script[type=speculationrules],'
+    + 'link[rel~=prefetch],link[rel~=prerender],link[rel~=dns-prefetch],link[rel~=preconnect]';
+  var LINK = 'a,area';
+  var RISKY = /<(?:i?frame|frameset|object|embed|portal|fencedframe|base|form|a|area|meta|link|script)[\s/>]/i;
+  // giữ bản gốc: cảnh viết sau có ghi đè prototype cũng không lừa được bộ lọc
+  var nodeType = gd(N, 'nodeType').get, parentNode = gd(N, 'parentNode').get, firstChild = gd(N, 'firstChild').get;
+  var nextSibling = gd(N, 'nextSibling').get, localName = gd(E, 'localName').get, nsURI = gd(E, 'namespaceURI').get;
+  var appendChild = N.appendChild, insertBefore = N.insertBefore, replaceChild = N.replaceChild, removeChild = N.removeChild;
+  var cloneNode = N.cloneNode, matches = E.matches, removeAttr = E.removeAttribute, addEv = EventTarget.prototype.addEventListener;
+  var qsaE = E.querySelectorAll, qsaF = F.querySelectorAll, qsaD = D.querySelectorAll;
+  var createElement = D.createElement, createElementNS = D.createElementNS, createComment = D.createComment;
+  var createFragment = D.createDocumentFragment;
+  var ih = gd(E, 'innerHTML');
+  var armed = new WeakSet();
+  var unTarget = function () { try { removeAttr.call(this, 'target'); } catch (_) { /* bỏ qua */ } };
+  function arm(a) {
+    unTarget.call(a);
+    if (!armed.has(a)) { armed.add(a); addEv.call(a, 'click', unTarget, true); }
+  }
+  function qsa(root, sel) {
+    var k = nodeType.call(root);
+    return k === 1 ? qsaE.call(root, sel) : k === 11 ? qsaF.call(root, sel) : k === 9 ? qsaD.call(root, sel) : [];
+  }
+  function clean(root) {
+    var l = qsa(root, DROP), i, p;
+    for (i = 0; i < l.length; i++) { p = parentNode.call(l[i]); if (p) removeChild.call(p, l[i]); }
+    l = qsa(root, LINK);
+    for (i = 0; i < l.length; i++) arm(l[i]);
+    return root;
+  }
+  /** Nút sắp chèn: thẻ cấm → chú thích rỗng; còn lại gỡ thẻ cấm trong cây con. */
+  function scrub(n) {
+    if (!n || (typeof n !== 'object' && typeof n !== 'function')) return n;
+    var k;
+    try { k = nodeType.call(n); } catch (_) { return n; }
+    if (k === 1) {
+      if (matches.call(n, DROP)) return createComment.call(document, 'lumreels: bỏ thẻ bị chặn');
+      if (matches.call(n, LINK)) arm(n);
+      clean(n);
+    } else if (k === 11 || k === 9) clean(n);
+    return n;
+  }
+  /** Phần tử tách rời cùng loại với ngữ cảnh (để trình duyệt phân tích HTML đúng như ở chỗ thật). */
+  function ctx(el) {
+    var name = 'div', ns = HTML;
+    try {
+      if (el && nodeType.call(el) === 1) { name = localName.call(el); ns = nsURI.call(el) || HTML; }
+      if (name.indexOf('-') >= 0 || BAD_TAG.test(name) || name === 'template') { name = 'div'; ns = HTML; }
+    } catch (_) { name = 'div'; ns = HTML; }
+    return createElementNS.call(document, ns, name);
+  }
+  function parsed(context, html) {
+    var c = ctx(context);
+    ih.set.call(c, html);
+    clean(c);
+    var f = createFragment.call(document), x;
+    while ((x = firstChild.call(c))) appendChild.call(f, x);
+    return f;
+  }
+  var isTemplate = function (el) { try { return localName.call(el) === 'template' && nsURI.call(el) === HTML; } catch (_) { return false; } };
+
+  // ---- điều hướng + popup ----
+  try { navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange) e.preventDefault(); }); } catch (_) { /* bỏ qua */ }
+  lock(W, 'open', function () { return null; });
+  try { dp(HTMLIFrameElement.prototype, 'contentWindow', { get: function () { return null; }, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try { dp(HTMLIFrameElement.prototype, 'contentDocument', { get: function () { return null; }, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try { lock(HTMLFormElement.prototype, 'submit', function () {}); lock(HTMLFormElement.prototype, 'requestSubmit', function () {}); } catch (_) { /* bỏ qua */ }
+  addEv.call(W, 'click', function (e) {
+    var p = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < p.length; i++) if (p[i] && p[i].nodeType === 1 && (p[i].localName === 'a' || p[i].localName === 'area')) arm(p[i]);
+  }, true);
+  addEv.call(W, 'submit', function (e) { e.preventDefault(); }, true);
+
+  // ---- tạo phần tử ----
+  lock(D, 'createElement', function (n, o) {
+    var el = createElement.call(this, BAD_TAG.test(String(n)) ? 'div' : n, o);
+    if (matches.call(el, LINK)) arm(el);
+    return el;
+  });
+  lock(D, 'createElementNS', function (ns, q, o) {
+    var local = String(q).split(':').pop();
+    var el = BAD_TAG.test(local) ? createElementNS.call(this, HTML, 'div') : createElementNS.call(this, ns, q, o);
+    if (matches.call(el, LINK)) arm(el);
+    return el;
+  });
+
+  // ---- chuỗi HTML ----
+  var setInner = function (v) {
+    var s = String(v);
+    if (!RISKY.test(s) || isTemplate(this)) return ih.set.call(this, s);
+    var f = parsed(this, s);
+    ih.set.call(this, '');
+    appendChild.call(this, f);
+  };
+  try { dp(E, 'innerHTML', { get: ih.get, set: setInner, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try {
+    var sih = gd(ShadowRoot.prototype, 'innerHTML');
+    if (sih) {
+      dp(ShadowRoot.prototype, 'innerHTML', {
+        get: sih.get, configurable: false,
+        set: function (v) { var s = String(v); if (!RISKY.test(s)) return sih.set.call(this, s); var f = parsed(this.host, s); sih.set.call(this, ''); appendChild.call(this, f); },
+      });
+    }
+  } catch (_) { /* bỏ qua */ }
+  try {
+    var oh = gd(E, 'outerHTML');
+    dp(E, 'outerHTML', {
+      get: oh.get, configurable: false,
+      set: function (v) {
+        var s = String(v), p = parentNode.call(this);
+        if (!RISKY.test(s) || !p || nodeType.call(p) === 9) return oh.set.call(this, s);
+        replaceChild.call(p, parsed(nodeType.call(p) === 1 ? p : null, s), this);
+      },
+    });
+  } catch (_) { /* bỏ qua */ }
+  var iah = E.insertAdjacentHTML;
+  lock(E, 'insertAdjacentHTML', function (pos, v) {
+    var s = String(v), w = String(pos).toLowerCase(), p = parentNode.call(this);
+    if (!RISKY.test(s)) return iah.call(this, pos, s);
+    if (w === 'afterbegin') return insertBefore.call(this, parsed(this, s), firstChild.call(this));
+    if (w === 'beforeend') return appendChild.call(this, parsed(this, s));
+    if ((w === 'beforebegin' || w === 'afterend') && p && nodeType.call(p) !== 9) {
+      return insertBefore.call(p, parsed(nodeType.call(p) === 1 ? p : null, s), w === 'beforebegin' ? this : nextSibling.call(this));
+    }
+    return iah.call(this, pos, s); // vị trí sai / không có cha: để bản gốc báo lỗi
+  });
+  // setHTMLUnsafe / parseHTMLUnsafe dựng được shadow root khai báo (querySelectorAll không soi vào) → đi đường innerHTML
+  if (E.setHTMLUnsafe) lock(E, 'setHTMLUnsafe', function (v) { setInner.call(this, v); });
+  try { if (ShadowRoot.prototype.setHTMLUnsafe) lock(ShadowRoot.prototype, 'setHTMLUnsafe', function (v) { this.innerHTML = v; }); } catch (_) { /* bỏ qua */ }
+  if (Document.parseHTMLUnsafe) lock(Document, 'parseHTMLUnsafe', function (v) { return new DOMParser().parseFromString(String(v), 'text/html'); });
+  var dw = D.write, dwl = D.writeln, dop = D.open, dex = D.execCommand;
+  var safeHtml = function (s) { if (!RISKY.test(s)) return s; var c = ctx(null); ih.set.call(c, s); clean(c); return ih.get.call(c); };
+  lock(D, 'write', function () { return dw.call(this, safeHtml(Array.prototype.join.call(arguments, ''))); });
+  lock(D, 'writeln', function () { return dwl.call(this, safeHtml(Array.prototype.join.call(arguments, ''))); });
+  lock(D, 'open', function () { return arguments.length > 2 ? null : dop.apply(this, arguments); });
+  if (dex) lock(D, 'execCommand', function (cmd, ui, val) { return /^inserthtml$/i.test(String(cmd)) ? dex.call(this, 'insertText', ui, String(val)) : dex.apply(this, arguments); });
+
+  // ---- chèn nút ----
+  lock(N, 'appendChild', function (n) { var x = scrub(n); appendChild.call(this, x); return n; });
+  lock(N, 'insertBefore', function (n, r) { var x = scrub(n); insertBefore.call(this, x, r); return n; });
+  lock(N, 'replaceChild', function (n, o) { replaceChild.call(this, scrub(n), o); return o; });
+  var wrapArgs = function (proto, names) {
+    names.forEach(function (k) {
+      var f = proto[k];
+      if (typeof f === 'function') lock(proto, k, function () { return f.apply(this, Array.prototype.map.call(arguments, scrub)); });
+    });
+  };
+  wrapArgs(E, ['append', 'prepend', 'before', 'after', 'replaceWith', 'replaceChildren']);
+  wrapArgs(F, ['append', 'prepend', 'replaceChildren']);
+  wrapArgs(D, ['append', 'prepend', 'replaceChildren']);
+  wrapArgs(CharacterData.prototype, ['before', 'after', 'replaceWith']);
+  try { wrapArgs(DocumentType.prototype, ['before', 'after', 'replaceWith']); } catch (_) { /* bỏ qua */ }
+  var iae = E.insertAdjacentElement;
+  lock(E, 'insertAdjacentElement', function (pos, el) { var x = scrub(el); return x === el ? iae.call(this, pos, el) : null; });
+  var R = Range.prototype, rin = R.insertNode, rsc = R.surroundContents, rcc = R.cloneContents, rcf = R.createContextualFragment;
+  lock(R, 'insertNode', function (n) { return rin.call(this, scrub(n)); });
+  lock(R, 'surroundContents', function (n) { var x = scrub(n); return x === n ? rsc.call(this, n) : undefined; });
+  lock(R, 'cloneContents', function () { return clean(rcc.call(this)); });
+  lock(R, 'createContextualFragment', function (s) { return clean(rcf.call(this, s)); });
+
+  // ---- nút từ nơi khác ----
+  lock(N, 'cloneNode', function (deep) { return scrub(cloneNode.call(this, deep)); });
+  var imp = D.importNode, adp = D.adoptNode;
+  lock(D, 'importNode', function (n, deep) { return scrub(imp.call(this, n, deep)); });
+  lock(D, 'adoptNode', function (n) { return scrub(adp.call(this, n)); });
+  var pfs = DOMParser.prototype.parseFromString;
+  lock(DOMParser.prototype, 'parseFromString', function (s, type) { return clean(pfs.call(this, s, type)); });
+  try {
+    var X = XSLTProcessor.prototype, xf = X.transformToFragment, xd = X.transformToDocument;
+    lock(X, 'transformToFragment', function (a, b) { var r = xf.call(this, a, b); return r ? clean(r) : r; });
+    lock(X, 'transformToDocument', function (a) { var r = xd.call(this, a); return r ? clean(r) : r; });
+  } catch (_) { /* bỏ qua */ }
+
+  // ---- lưới cuối: thẻ có sẵn trong HTML tĩnh / đường nào lọt ----
+  try {
+    new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var a = recs[i].addedNodes;
+        for (var j = 0; j < a.length; j++) {
+          var n = a[j];
+          if (nodeType.call(n) !== 1) continue;
+          if (matches.call(n, DROP)) { var p = parentNode.call(n); if (p) removeChild.call(p, n); } else { if (matches.call(n, LINK)) arm(n); clean(n); }
+        }
+        if (recs[i].type === 'attributes' && recs[i].target.nodeType === 1 && matches.call(recs[i].target, LINK)) arm(recs[i].target);
+      }
+    }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['target'] });
+  } catch (_) { /* bỏ qua */ }
+})();</script><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="./lib/fonts/fonts.css"><script src="./lib/vendor/gsap.min.js"></script><script src="./lib/runtime/scene.js"></script><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden}body{font-family:"Nunito",sans-serif;color:#173f31;background:#fbf5e7;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 84px,rgba(106,136,139,.15) 85px,rgba(106,136,139,.15) 87px)}
+#cover{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:20}header{position:absolute;top:108px;left:88px;right:88px;display:flex;align-items:center;justify-content:space-between;color:#174b38}header .brand{display:flex;align-items:center;gap:14px;font-size:22px;letter-spacing:.3px;font-weight:800}header svg{width:53px;height:53px}.signature{font-size:23px;font-weight:700;color:#174b38;opacity:.5;letter-spacing:.1px}.brandline{position:absolute;top:198px;left:88px;right:88px;height:2px;background:#decda8;opacity:.8}
+.stage{position:absolute;top:310px;left:65px;width:950px;text-align:center}.icon{width:218px;height:218px;margin:0 auto 25px;transform-origin:center}.icon svg{width:100%;height:100%;overflow:visible}.context{font-size:38px;line-height:1.25;font-weight:800;margin:10px auto 30px;color:#174b38;max-width:900px}.step{display:inline-block;color:#a54b23;background:#f8dfb0;border-radius:100px;padding:9px 21px;font-size:25px;font-weight:800;letter-spacing:1.1px;margin:0 auto 20px}.bubble{position:relative;width:850px;margin:0 auto;padding:42px 28px 48px;border-radius:40px;background:#17523d;color:#fffaf0;font-weight:900;font-size:78.2px;line-height:1.2;box-shadow:0 12px 0 #dfcfab}.bubble::after{content:'';position:absolute;right:72px;bottom:-31px;width:51px;height:44px;background:#17523d;clip-path:polygon(0 0,100% 0,100% 100%)}.bubble.staff{background:#c86a32}.bubble.staff::after{background:#c86a32;right:auto;left:72px;transform:scaleX(-1)}.speaker{position:absolute;top:-23px;right:30px;background:#f4c65f;color:#143f31;border-radius:99px;padding:8px 16px;font-size:24px;line-height:1;letter-spacing:.2px}.staff .speaker{right:auto;left:30px;background:#194d3a;color:#fff8ea}.vi{font-size:49.4px;line-height:1.25;font-weight:700;margin:52px auto 0;color:#354d3c}.key{display:inline-block;color:#f8d880;transition:none;position:relative}.tip{display:table;margin:34px auto 0;padding:16px 22px;border-radius:14px;font-weight:700;font-size:37.7px;color:#aa5425;background:#f7e5c4;line-height:1.3}.tip strong{color:#174b38}.recap{display:flex;flex-direction:column;gap:26px;width:850px;margin:40px auto 0}.row{border:4px solid #174b38;border-radius:25px;background:#fffaf0;color:#174b38;padding:21px 20px;font-size:42px;font-weight:800;line-height:1.22;box-shadow:0 8px 0 #e9dabe}.prompt{font-size:63px;line-height:1.28;font-weight:900;color:#174b38;margin:24px auto 34px}.count{display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:#f0c36a;color:#174b38;font-size:47px;font-weight:900;margin-top:24px}.visual{position:relative;margin:0 auto}.hook .icon{width:252px;height:252px}.hook .prompt{font-size:76px}.hook .context{font-size:35px}.exercise .prompt{font-size:68px}.ending .prompt{font-size:67px}#progress{position:absolute;bottom:125px;left:88px;width:904px;height:5px;background:#decda8;border-radius:99px;overflow:hidden;opacity:.8}#progress div{height:100%;background:#d77c3d;border-radius:99px;width:0}
+.row{display:flex;align-items:center;gap:22px;text-align:left;background:#fff8e7;border:3px solid #277152;box-shadow:0 8px 0 #bdcfb2,0 14px 18px #174b3820;font-size:43.7px}.row span:nth-child(2){flex:1}.row-num{font-size:25px;color:#174b38;background:#f2c65e;border-radius:16px;padding:10px}.row-arrow{font-size:34px;color:#c86a32}.follow{display:table;margin:38px auto 0;padding:25px 60px;border-radius:999px;background:#c85c30;color:white;font-size:52px;font-weight:900;box-shadow:0 12px 0 #8d3d20}.follow span{margin-right:13px}.follow-note{font-size:30px;color:#37614b;font-weight:700;margin-top:30px}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="80.43333333333334" data-fps="30" data-width="1080" data-height="1920"><div id="cover" style="display:none"></div><header><div class="brand"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M68 35c0 18-14 29-34 29-5 0-8 0-12-2L10 68l3-13C8 50 7 43 7 35 7 19 20 9 38 9S68 20 68 35Z" fill="#fff8e7" stroke="#174e39" stroke-width="5" stroke-linejoin="round"/><circle cx="28" cy="34" r="3.6" fill="#174e39"/><circle cx="47" cy="34" r="3.6" fill="#174e39"/><path d="M29 44c4 7 13 7 18 0" stroke="#174e39" stroke-width="4" stroke-linecap="round"/><path d="M55 51 69 23l7 4-14 28-9 5Z" fill="#f3b943" stroke="#174e39" stroke-width="3" stroke-linejoin="round"/></svg><span>MỖI NGÀY MỘT TÌNH HUỐNG</span></div><span class="signature">Tiếng anh cùng Cris</span></header><div class="brandline"></div><main class="stage" id="stage"></main><div id="progress"><div></div></div></div><script>
+const icons={
+plane:`<path d="M12 73 44 63 64 16 Q68 7 74 11 Q78 14 76 22 L65 61 94 76 94 85 60 78 51 96 42 96 45 77 19 84Z" fill="#f2c45e" stroke="#174b38" stroke-width="5" stroke-linejoin="round"/>`,
+checkin:`<rect x="9" y="49" width="87" height="38" rx="5" fill="#edb95e" stroke="#174b38" stroke-width="5"/><path d="M9 67h87M27 49V25h40v24" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="37" y="29" width="20" height="15" rx="2" fill="#fff8e7"/><circle cx="79" cy="40" r="9" fill="#e7ac65" stroke="#174b38" stroke-width="4"/><path d="M72 48h14" stroke="#174b38" stroke-width="4"/>`,
+passport:`<rect x="21" y="10" width="61" height="84" rx="8" fill="#176047" stroke="#143f31" stroke-width="5"/><path d="M30 10v84" stroke="#f5ddac" stroke-width="3"/><circle cx="56" cy="49" r="16" fill="none" stroke="#f6c55e" stroke-width="4"/><path d="M40 49h32M56 33c-8 9-8 22 0 32M56 33c8 9 8 22 0 32" fill="none" stroke="#f6c55e" stroke-width="3"/>`,
+hand:`<rect x="40" y="14" width="39" height="54" rx="5" fill="#176047" stroke="#143f31" stroke-width="5"/><circle cx="59" cy="39" r="9" fill="none" stroke="#f6c55e" stroke-width="3"/><path d="M11 79 30 58c4-4 10-1 8 4l-4 7 17 1c5 0 8 4 6 8l-5 10H15Z" fill="#f0bc79" stroke="#174b38" stroke-width="5" stroke-linejoin="round"/>`,
+gate:`<rect x="7" y="23" width="90" height="59" rx="9" fill="#f0c364" stroke="#174b38" stroke-width="5"/><path d="M23 68V38h26v30M71 38v29" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round"/><path d="m61 56 10 11 10-11" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+clock:`<circle cx="53" cy="53" r="39" fill="#fff8e7" stroke="#174b38" stroke-width="6"/><path d="M53 29v25l17 11" fill="none" stroke="#d66d30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+check:`<circle cx="52" cy="52" r="40" fill="#f3c765" stroke="#174b38" stroke-width="5"/><path d="m30 52 15 15 29-32" fill="none" stroke="#174b38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+question:`<circle cx="52" cy="52" r="40" fill="#f3c765" stroke="#174b38" stroke-width="5"/><path d="M41 39c0-15 24-15 24 0 0 10-13 11-13 19M52 73h.1" fill="none" stroke="#174b38" stroke-width="7" stroke-linecap="round"/>`};
+const scenes=[
+{a:2,b:7,layout:'hook',icon:'plane',step:'TẠI SÂN BAY',question:'QUẦY CHECK-IN<br>Ở ĐÂU?',context:'Bạn sẽ hỏi bằng tiếng Anh thế nào?'},
+{a:7,b:14,icon:'checkin',step:'TÌM QUẦY LÀM THỦ TỤC',bubble:'Where is the<br><em>check-in counter</em>?',vi:'Quầy làm thủ tục ở đâu?',tip:'<strong>check-in counter</strong> = quầy làm thủ tục'},
+{a:14,b:21,icon:'passport',step:'TẠI QUẦY CHECK-IN',context:'Nhân viên hỏi hộ chiếu',bubble:'Can I see your<br><em>passport</em>?',vi:'Cho tôi xem hộ chiếu được không?',speaker:'NHÂN VIÊN',staff:true,tip:'<strong>passport</strong> = hộ chiếu'},
+{a:21,b:26,icon:'hand',context:'Bạn đưa hộ chiếu và nói',bubble:'Here you go.',vi:'Của bạn đây.'},
+{a:26,b:33,icon:'gate',step:'TÌM CỬA LÊN MÁY BAY',bubble:'Where is<br><em>gate 12</em>?',vi:'Cửa số 12 ở đâu?',tip:'<strong>gate</strong> = cửa ra máy bay'},
+{a:33,b:40,icon:'clock',step:'HỎI GIỜ LÊN MÁY BAY',bubble:'What time does<br><em>boarding</em> start?',vi:'Mấy giờ bắt đầu lên máy bay?',tip:'<strong>boarding</strong> = việc lên máy bay'},
+{a:40,b:45,icon:'check',step:'ÔN TẬP',context:'Tìm quầy và đưa hộ chiếu',rows:['Where is the<br>check-in counter?','Can I see your passport?','Here you go.']},
+{a:45,b:50,icon:'check',step:'ÔN TẬP',context:'Tìm cửa và hỏi giờ',rows:['Where is gate 12?','What time does<br>boarding start?']},
+{a:50,b:57,layout:'exercise',icon:'question',step:'ĐẾN LƯỢT BẠN',context:'Bạn muốn tìm cửa số 12',question:'Hỏi bằng tiếng Anh<br>thế nào?',count:true},
+{a:57,b:64,icon:'gate',step:'ĐÁP ÁN GỢI Ý',bubble:'Where is<br><em>gate 12</em>?',vi:'Cửa số 12 ở đâu?'},
+{a:64,b:68,layout:'ending',icon:'plane',step:'MỖI NGÀY MỘT TÌNH HUỐNG',question:'Cùng mình học tiếp<br>ở video sau nhé!'}
+];
+scenes.forEach((s,i)=>{ [s.a,s.b]=[[0, 6.8], [6.8, 14.7], [14.7, 22.133333333333333], [22.133333333333333, 28.633333333333333], [28.633333333333333, 36.13333333333333], [36.13333333333333, 44.5], [44.5, 54.666666666666664], [54.666666666666664, 61.03333333333333], [61.03333333333333, 70.23333333333333], [70.23333333333333, 75.43333333333334], [75.43333333333334, 80.43333333333334]][i] });const stage=document.getElementById('stage'),cover=document.getElementById('cover');let current=-1;
+function build(s){const idx=scenes.indexOf(s);const timing=[{"bubble": 0.9, "vi": 1.3, "tip": 2.2}, {"bubble": 0.65, "vi": 3.35, "tip": 5.15}, {"bubble": 1.85, "vi": 4.33, "tip": 5.45}, {"bubble": 2.25, "vi": 4.15, "tip": 5}, {"bubble": 2.65, "vi": 4.7, "tip": 5.65}, {"bubble": 3.05, "vi": 5.75, "tip": 6.5}, {"rows": [2.8, 5.5, 7.9]}, {"rows": [0.8, 3.2]}, {"bubble": 0.6, "vi": 1.3, "tip": 2.2}, {"bubble": 1.75, "vi": 4, "tip": 4.5}, {"bubble": 0.6, "vi": 1.3, "tip": 2.2}][idx];s.rowDelays=timing.rows;stage.className='stage '+(s.layout||''); let html=`<div class="icon anim" data-delay="0" data-motion="pop"><svg viewBox="0 0 104 104" xmlns="http://www.w3.org/2000/svg">${icons[s.icon]}</svg></div>`;if(s.step)html+=`<div class="step anim" data-delay=".18" data-motion="fade">${s.step}</div>`;if(s.context)html+=`<div class="context anim" data-delay=".32" data-motion="up">${s.context}</div>`;if(s.question)html+=`<div class="prompt anim" data-delay=".62" data-motion="up">${s.question}</div>`;if(s.bubble)html+=`<div class="bubble anim ${s.staff?'staff':''}" data-delay="${timing.bubble}" data-motion="${idx%2 ? 'slideLeft' : 'slideRight'}"><span class="speaker">${s.speaker||'BẠN'}</span>${s.bubble}</div>`;if(s.vi)html+=`<div class="vi anim" data-delay="${timing.vi}" data-motion="up">${s.vi}</div>`;if(s.tip)html+=`<div class="tip anim" data-delay="${timing.tip}" data-motion="bounce">${s.tip}</div>`;if(s.rows)html+=`<div class="recap">${s.rows.map((r,i)=>`<div class="row anim" data-delay="${(s.rowDelays||[])[i]??(1+i*1.4)}" data-motion="${i%2?'slideLeft':'slideRight'}"><span class="row-num">${String(i+1).padStart(2,'0')}</span><span>${r}</span><span class="row-arrow">›</span></div>`).join('')}</div>`;if(s.layout==='ending')html+=`<div class="follow anim" data-delay="1.5" data-motion="bounce"><span>＋</span> Theo dõi</div><div class="follow-note anim" data-delay="2.2" data-motion="fade">Học cùng Cris mỗi ngày</div>`;if(s.count)html+='<div class="count anim" data-delay="1.1" data-motion="pop">5</div>';stage.innerHTML=html;}
+function render(t){cover.style.display='none';let idx=scenes.findIndex(s=>t>=s.a&&t<s.b);if(idx<0)return;if(idx!==current){current=idx;build(scenes[idx]);}let s=scenes[idx];stage.style.opacity=Math.min(1,(s.b-t)/.22);document.querySelector('#progress div').style.width=(100*t/80.43333333333334)+'%';document.querySelectorAll('.anim').forEach(el=>{let p=Math.max(0,Math.min(1,(t-s.a-Number(el.dataset.delay))/.52)),e=1-Math.pow(1-p,3), motion=el.dataset.motion;el.style.opacity=e;if(motion==='slideLeft')el.style.transform=`translateX(${(1-e)*-90}px) rotate(${(1-e)*-3}deg)`;else if(motion==='slideRight')el.style.transform=`translateX(${(1-e)*90}px) rotate(${(1-e)*3}deg)`;else if(motion==='bounce')el.style.transform=`translateY(${(1-e)*24}px) scale(${.85+.15*e}) rotate(${Math.sin(p*Math.PI*3)*(1-p)*5}deg)`;else if(motion==='pop')el.style.transform=`translateY(${(1-e)*14}px) scale(${.72+.28*e}) rotate(${(1-e)*-8}deg)`;else if(motion==='bubble')el.style.transform=`translateY(${(1-e)*20}px) scale(${.90+.10*e})`;else if(motion==='slide')el.style.transform=`translateX(${(1-e)*(el.offsetTop%2?55:-55)}px)`;else if(motion==='up')el.style.transform=`translateY(${(1-e)*28}px)`;});document.querySelectorAll('.bubble em').forEach(el=>{el.style.fontStyle='normal';el.style.color=(t-s.a>1.7)?'#ffd77d':'inherit';});let count=document.querySelector('.count');if(count){count.style.opacity=(t-s.a>4.090)?1:0;count.textContent=Math.max(1,5-Math.floor(Math.max(0,t-s.a-4.090)));}}
+VideoScene.define({duration:80.43333333333334,fps:30,width:1080,height:1920,render(t){render(t)}});
+</script></body></html>

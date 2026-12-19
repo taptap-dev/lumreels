@@ -1,0 +1,93 @@
+[
+  {
+    "t": 0.9,
+    "text": "Let’s order food!",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 5820
+  },
+  {
+    "t": 4.7,
+    "text": "Welcome!",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 15094
+  },
+  {
+    "t": 6.8,
+    "text": "A table for one, please.",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 15046
+  },
+  {
+    "t": 10.5,
+    "text": "Could I see the menu, please?",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 4187
+  },
+  {
+    "t": 15.1,
+    "text": "Are you ready to order?",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 14743
+  },
+  {
+    "t": 21.1,
+    "text": "I’d like the chicken pasta, please.",
+    "bottom": 1703.609619140625,
+    "tip": 1732.9788818359375,
+    "stage": 6431
+  },
+  {
+    "t": 27.5,
+    "text": "Anything to drink?",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 3048
+  },
+  {
+    "t": 32.2,
+    "text": "A glass of water, please.",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 1762
+  },
+  {
+    "t": 37.1,
+    "text": "Here you are. Enjoy your meal!",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 13049
+  },
+  {
+    "t": 42.8,
+    "text": "Please + thank you.",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 13589
+  },
+  {
+    "t": 48.4,
+    "text": "I’d like + món ăn + please.",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 2621
+  },
+  {
+    "t": 55,
+    "text": "I’d like the ___, please.",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 1916
+  },
+  {
+    "t": 58.3,
+    "text": "I’d like the soup, please.",
+    "bottom": 1697.1724853515625,
+    "tip": 1732.9788818359375,
+    "stage": 1944
+  }
+]

@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:03,000
+Let’s order food!
+Tự tin gọi món bằng tiếng Anh
+
+2
+00:00:03,000 --> 00:00:07,000
+Are you ready to order?
+Bạn đã sẵn sàng gọi món chưa?
+
+3
+00:00:07,000 --> 00:00:13,000
+I’d like the chicken pasta, please.
+Cho tôi món mì Ý gà nhé.
+
+4
+00:00:13,000 --> 00:00:17,000
+Anything to drink?
+Bạn có muốn uống gì không?
+
+5
+00:00:17,000 --> 00:00:22,000
+A glass of water, please.
+Cho tôi một ly nước nhé.
+
+6
+00:00:22,000 --> 00:00:26,000
+I’d like + món ăn + please.
+Tôi muốn gọi… / Cho tôi… nhé.
+
+7
+00:00:26,000 --> 00:00:30,000
+I’d like ________, please.
+Bạn sẽ nói thế nào?

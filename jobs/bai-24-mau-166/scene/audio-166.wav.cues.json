@@ -1,0 +1,107 @@
+{
+  "preset": "166-button-3-v2",
+  "source": "/workspace/lumreels/jobs/bai-24-mau-166/clean-voice.wav",
+  "duration": 130.4,
+  "maxPeak": 0.795135498046875,
+  "events": [
+    {
+      "t": 9.4,
+      "type": "section",
+      "group": "s001",
+      "duration": 0.16033333333333333,
+      "gain": 0.2164186951756431,
+      "nearbyVoiceRms": 0.10267002120248503,
+      "effectRms": 0.06468211335756557
+    },
+    {
+      "t": 40.62,
+      "type": "section",
+      "group": "s006",
+      "duration": 0.16033333333333333,
+      "gain": 0.21473732713439345,
+      "nearbyVoiceRms": 0.10187237249517636,
+      "effectRms": 0.0641795946719611
+    },
+    {
+      "t": 56.79,
+      "type": "section",
+      "group": "s011",
+      "duration": 0.16033333333333333,
+      "gain": 0.24165785110250412,
+      "nearbyVoiceRms": 0.11464359248772255,
+      "effectRms": 0.0722254632672652
+    },
+    {
+      "t": 84.45,
+      "type": "section",
+      "group": "s016",
+      "duration": 0.16033333333333333,
+      "gain": 0.19544145160859258,
+      "nearbyVoiceRms": 0.09271832068025972,
+      "effectRms": 0.05841254202856362
+    },
+    {
+      "t": 102.825,
+      "type": "section",
+      "group": "s019",
+      "duration": 0.16033333333333333,
+      "gain": 0.24837600437967644,
+      "nearbyVoiceRms": 0.11783071520301767,
+      "effectRms": 0.07423335057790113
+    },
+    {
+      "t": 105.825,
+      "type": "card",
+      "group": "recap",
+      "duration": 0.075,
+      "gain": 0.26322352313700575,
+      "nearbyVoiceRms": 0.10737181274998796,
+      "effectRms": 0.06764424203249242
+    },
+    {
+      "t": 109.05,
+      "type": "card",
+      "group": "recap",
+      "duration": 0.075,
+      "gain": 0.2791496111084502,
+      "nearbyVoiceRms": 0.11386824177399935,
+      "effectRms": 0.07173699231761958
+    },
+    {
+      "t": 112.025,
+      "type": "card",
+      "group": "recap",
+      "duration": 0.075,
+      "gain": 0.21114056305125167,
+      "nearbyVoiceRms": 0.08612659206778486,
+      "effectRms": 0.05425975300270446
+    },
+    {
+      "t": 114.675,
+      "type": "question",
+      "group": "practice",
+      "duration": 0.16,
+      "gain": 0.34347820063398954,
+      "nearbyVoiceRms": 0.10333920938508992,
+      "effectRms": 0.06510370191260664
+    },
+    {
+      "t": 121.915,
+      "type": "answer",
+      "group": "s025",
+      "duration": 0.22,
+      "gain": 0.23622681762910572,
+      "nearbyVoiceRms": 0.10989260792053847,
+      "effectRms": 0.0672566681890199
+    },
+    {
+      "t": 126.24,
+      "type": "follow",
+      "group": "follow",
+      "duration": 0.24,
+      "gain": 0.21848378072589808,
+      "nearbyVoiceRms": 0.11134140568689443,
+      "effectRms": 0.07014508558274349
+    }
+  ]
+}

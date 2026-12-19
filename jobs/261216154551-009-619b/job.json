@@ -1,0 +1,32 @@
+{
+  "id": "261216154551-009-619b",
+  "templateId": "009",
+  "templateTitle": "Bảng terminal xanh lãi kép",
+  "templateSource": "builtin",
+  "restricted": true,
+  "content": "Mỗi tháng bỏ 3 triệu vào quỹ chỉ số, lãi giả định 10%/năm, sau 20 năm có bao nhiêu? Kênh: Lumfin. CTA: Theo dõi để biết thêm mẹo tiền",
+  "durationS": 8,
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "mode": "manual",
+  "hasRef": false,
+  "audio": {
+    "music": "auto",
+    "voice": "auto",
+    "sfx": true
+  },
+  "model": {
+    "choice": "auto",
+    "alias": "sonnet",
+    "id": "claude-sonnet-5-5",
+    "why": "mẫu 2D"
+  },
+  "guidanceLang": "auto",
+  "status": "waiting_agent",
+  "runAt": null,
+  "source": "mcp",
+  "createdAt": "2026-12-16T15:45:51.783Z",
+  "updatedAt": "2026-12-16T15:45:51.787Z",
+  "engine": "manual"
+}

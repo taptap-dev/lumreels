@@ -1,0 +1,251 @@
+<!doctype html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'" data-lumreels-csp="1"><script data-lumreels-csp="1">(function lumreelsGuard() {
+  var W = window, D = Document.prototype, E = Element.prototype, N = Node.prototype, F = DocumentFragment.prototype;
+  var dp = Object.defineProperty, gd = Object.getOwnPropertyDescriptor;
+  var lock = function (o, k, v) { try { dp(o, k, { value: v, writable: false, configurable: false }); } catch (_) { /* bỏ qua */ } };
+  var HTML = 'http://www.w3.org/1999/xhtml';
+  var BAD_TAG = /^(i?frame|frameset|object|embed|portal|fencedframe|base|form)$/i;
+  var DROP = 'iframe,frame,frameset,object,embed,portal,fencedframe,base,form,meta[http-equiv],script[type=speculationrules],'
+    + 'link[rel~=prefetch],link[rel~=prerender],link[rel~=dns-prefetch],link[rel~=preconnect]';
+  var LINK = 'a,area';
+  var RISKY = /<(?:i?frame|frameset|object|embed|portal|fencedframe|base|form|a|area|meta|link|script)[\s/>]/i;
+  // giữ bản gốc: cảnh viết sau có ghi đè prototype cũng không lừa được bộ lọc
+  var nodeType = gd(N, 'nodeType').get, parentNode = gd(N, 'parentNode').get, firstChild = gd(N, 'firstChild').get;
+  var nextSibling = gd(N, 'nextSibling').get, localName = gd(E, 'localName').get, nsURI = gd(E, 'namespaceURI').get;
+  var appendChild = N.appendChild, insertBefore = N.insertBefore, replaceChild = N.replaceChild, removeChild = N.removeChild;
+  var cloneNode = N.cloneNode, matches = E.matches, removeAttr = E.removeAttribute, addEv = EventTarget.prototype.addEventListener;
+  var qsaE = E.querySelectorAll, qsaF = F.querySelectorAll, qsaD = D.querySelectorAll;
+  var createElement = D.createElement, createElementNS = D.createElementNS, createComment = D.createComment;
+  var createFragment = D.createDocumentFragment;
+  var ih = gd(E, 'innerHTML');
+  var armed = new WeakSet();
+  var unTarget = function () { try { removeAttr.call(this, 'target'); } catch (_) { /* bỏ qua */ } };
+  function arm(a) {
+    unTarget.call(a);
+    if (!armed.has(a)) { armed.add(a); addEv.call(a, 'click', unTarget, true); }
+  }
+  function qsa(root, sel) {
+    var k = nodeType.call(root);
+    return k === 1 ? qsaE.call(root, sel) : k === 11 ? qsaF.call(root, sel) : k === 9 ? qsaD.call(root, sel) : [];
+  }
+  function clean(root) {
+    var l = qsa(root, DROP), i, p;
+    for (i = 0; i < l.length; i++) { p = parentNode.call(l[i]); if (p) removeChild.call(p, l[i]); }
+    l = qsa(root, LINK);
+    for (i = 0; i < l.length; i++) arm(l[i]);
+    return root;
+  }
+  /** Nút sắp chèn: thẻ cấm → chú thích rỗng; còn lại gỡ thẻ cấm trong cây con. */
+  function scrub(n) {
+    if (!n || (typeof n !== 'object' && typeof n !== 'function')) return n;
+    var k;
+    try { k = nodeType.call(n); } catch (_) { return n; }
+    if (k === 1) {
+      if (matches.call(n, DROP)) return createComment.call(document, 'lumreels: bỏ thẻ bị chặn');
+      if (matches.call(n, LINK)) arm(n);
+      clean(n);
+    } else if (k === 11 || k === 9) clean(n);
+    return n;
+  }
+  /** Phần tử tách rời cùng loại với ngữ cảnh (để trình duyệt phân tích HTML đúng như ở chỗ thật). */
+  function ctx(el) {
+    var name = 'div', ns = HTML;
+    try {
+      if (el && nodeType.call(el) === 1) { name = localName.call(el); ns = nsURI.call(el) || HTML; }
+      if (name.indexOf('-') >= 0 || BAD_TAG.test(name) || name === 'template') { name = 'div'; ns = HTML; }
+    } catch (_) { name = 'div'; ns = HTML; }
+    return createElementNS.call(document, ns, name);
+  }
+  function parsed(context, html) {
+    var c = ctx(context);
+    ih.set.call(c, html);
+    clean(c);
+    var f = createFragment.call(document), x;
+    while ((x = firstChild.call(c))) appendChild.call(f, x);
+    return f;
+  }
+  var isTemplate = function (el) { try { return localName.call(el) === 'template' && nsURI.call(el) === HTML; } catch (_) { return false; } };
+
+  // ---- điều hướng + popup ----
+  try { navigation.addEventListener('navigate', function (e) { if (e.cancelable && !e.hashChange) e.preventDefault(); }); } catch (_) { /* bỏ qua */ }
+  lock(W, 'open', function () { return null; });
+  try { dp(HTMLIFrameElement.prototype, 'contentWindow', { get: function () { return null; }, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try { dp(HTMLIFrameElement.prototype, 'contentDocument', { get: function () { return null; }, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try { lock(HTMLFormElement.prototype, 'submit', function () {}); lock(HTMLFormElement.prototype, 'requestSubmit', function () {}); } catch (_) { /* bỏ qua */ }
+  addEv.call(W, 'click', function (e) {
+    var p = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < p.length; i++) if (p[i] && p[i].nodeType === 1 && (p[i].localName === 'a' || p[i].localName === 'area')) arm(p[i]);
+  }, true);
+  addEv.call(W, 'submit', function (e) { e.preventDefault(); }, true);
+
+  // ---- tạo phần tử ----
+  lock(D, 'createElement', function (n, o) {
+    var el = createElement.call(this, BAD_TAG.test(String(n)) ? 'div' : n, o);
+    if (matches.call(el, LINK)) arm(el);
+    return el;
+  });
+  lock(D, 'createElementNS', function (ns, q, o) {
+    var local = String(q).split(':').pop();
+    var el = BAD_TAG.test(local) ? createElementNS.call(this, HTML, 'div') : createElementNS.call(this, ns, q, o);
+    if (matches.call(el, LINK)) arm(el);
+    return el;
+  });
+
+  // ---- chuỗi HTML ----
+  var setInner = function (v) {
+    var s = String(v);
+    if (!RISKY.test(s) || isTemplate(this)) return ih.set.call(this, s);
+    var f = parsed(this, s);
+    ih.set.call(this, '');
+    appendChild.call(this, f);
+  };
+  try { dp(E, 'innerHTML', { get: ih.get, set: setInner, configurable: false }); } catch (_) { /* bỏ qua */ }
+  try {
+    var sih = gd(ShadowRoot.prototype, 'innerHTML');
+    if (sih) {
+      dp(ShadowRoot.prototype, 'innerHTML', {
+        get: sih.get, configurable: false,
+        set: function (v) { var s = String(v); if (!RISKY.test(s)) return sih.set.call(this, s); var f = parsed(this.host, s); sih.set.call(this, ''); appendChild.call(this, f); },
+      });
+    }
+  } catch (_) { /* bỏ qua */ }
+  try {
+    var oh = gd(E, 'outerHTML');
+    dp(E, 'outerHTML', {
+      get: oh.get, configurable: false,
+      set: function (v) {
+        var s = String(v), p = parentNode.call(this);
+        if (!RISKY.test(s) || !p || nodeType.call(p) === 9) return oh.set.call(this, s);
+        replaceChild.call(p, parsed(nodeType.call(p) === 1 ? p : null, s), this);
+      },
+    });
+  } catch (_) { /* bỏ qua */ }
+  var iah = E.insertAdjacentHTML;
+  lock(E, 'insertAdjacentHTML', function (pos, v) {
+    var s = String(v), w = String(pos).toLowerCase(), p = parentNode.call(this);
+    if (!RISKY.test(s)) return iah.call(this, pos, s);
+    if (w === 'afterbegin') return insertBefore.call(this, parsed(this, s), firstChild.call(this));
+    if (w === 'beforeend') return appendChild.call(this, parsed(this, s));
+    if ((w === 'beforebegin' || w === 'afterend') && p && nodeType.call(p) !== 9) {
+      return insertBefore.call(p, parsed(nodeType.call(p) === 1 ? p : null, s), w === 'beforebegin' ? this : nextSibling.call(this));
+    }
+    return iah.call(this, pos, s); // vị trí sai / không có cha: để bản gốc báo lỗi
+  });
+  // setHTMLUnsafe / parseHTMLUnsafe dựng được shadow root khai báo (querySelectorAll không soi vào) → đi đường innerHTML
+  if (E.setHTMLUnsafe) lock(E, 'setHTMLUnsafe', function (v) { setInner.call(this, v); });
+  try { if (ShadowRoot.prototype.setHTMLUnsafe) lock(ShadowRoot.prototype, 'setHTMLUnsafe', function (v) { this.innerHTML = v; }); } catch (_) { /* bỏ qua */ }
+  if (Document.parseHTMLUnsafe) lock(Document, 'parseHTMLUnsafe', function (v) { return new DOMParser().parseFromString(String(v), 'text/html'); });
+  var dw = D.write, dwl = D.writeln, dop = D.open, dex = D.execCommand;
+  var safeHtml = function (s) { if (!RISKY.test(s)) return s; var c = ctx(null); ih.set.call(c, s); clean(c); return ih.get.call(c); };
+  lock(D, 'write', function () { return dw.call(this, safeHtml(Array.prototype.join.call(arguments, ''))); });
+  lock(D, 'writeln', function () { return dwl.call(this, safeHtml(Array.prototype.join.call(arguments, ''))); });
+  lock(D, 'open', function () { return arguments.length > 2 ? null : dop.apply(this, arguments); });
+  if (dex) lock(D, 'execCommand', function (cmd, ui, val) { return /^inserthtml$/i.test(String(cmd)) ? dex.call(this, 'insertText', ui, String(val)) : dex.apply(this, arguments); });
+
+  // ---- chèn nút ----
+  lock(N, 'appendChild', function (n) { var x = scrub(n); appendChild.call(this, x); return n; });
+  lock(N, 'insertBefore', function (n, r) { var x = scrub(n); insertBefore.call(this, x, r); return n; });
+  lock(N, 'replaceChild', function (n, o) { replaceChild.call(this, scrub(n), o); return o; });
+  var wrapArgs = function (proto, names) {
+    names.forEach(function (k) {
+      var f = proto[k];
+      if (typeof f === 'function') lock(proto, k, function () { return f.apply(this, Array.prototype.map.call(arguments, scrub)); });
+    });
+  };
+  wrapArgs(E, ['append', 'prepend', 'before', 'after', 'replaceWith', 'replaceChildren']);
+  wrapArgs(F, ['append', 'prepend', 'replaceChildren']);
+  wrapArgs(D, ['append', 'prepend', 'replaceChildren']);
+  wrapArgs(CharacterData.prototype, ['before', 'after', 'replaceWith']);
+  try { wrapArgs(DocumentType.prototype, ['before', 'after', 'replaceWith']); } catch (_) { /* bỏ qua */ }
+  var iae = E.insertAdjacentElement;
+  lock(E, 'insertAdjacentElement', function (pos, el) { var x = scrub(el); return x === el ? iae.call(this, pos, el) : null; });
+  var R = Range.prototype, rin = R.insertNode, rsc = R.surroundContents, rcc = R.cloneContents, rcf = R.createContextualFragment;
+  lock(R, 'insertNode', function (n) { return rin.call(this, scrub(n)); });
+  lock(R, 'surroundContents', function (n) { var x = scrub(n); return x === n ? rsc.call(this, n) : undefined; });
+  lock(R, 'cloneContents', function () { return clean(rcc.call(this)); });
+  lock(R, 'createContextualFragment', function (s) { return clean(rcf.call(this, s)); });
+
+  // ---- nút từ nơi khác ----
+  lock(N, 'cloneNode', function (deep) { return scrub(cloneNode.call(this, deep)); });
+  var imp = D.importNode, adp = D.adoptNode;
+  lock(D, 'importNode', function (n, deep) { return scrub(imp.call(this, n, deep)); });
+  lock(D, 'adoptNode', function (n) { return scrub(adp.call(this, n)); });
+  var pfs = DOMParser.prototype.parseFromString;
+  lock(DOMParser.prototype, 'parseFromString', function (s, type) { return clean(pfs.call(this, s, type)); });
+  try {
+    var X = XSLTProcessor.prototype, xf = X.transformToFragment, xd = X.transformToDocument;
+    lock(X, 'transformToFragment', function (a, b) { var r = xf.call(this, a, b); return r ? clean(r) : r; });
+    lock(X, 'transformToDocument', function (a) { var r = xd.call(this, a); return r ? clean(r) : r; });
+  } catch (_) { /* bỏ qua */ }
+
+  // ---- lưới cuối: thẻ có sẵn trong HTML tĩnh / đường nào lọt ----
+  try {
+    new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var a = recs[i].addedNodes;
+        for (var j = 0; j < a.length; j++) {
+          var n = a[j];
+          if (nodeType.call(n) !== 1) continue;
+          if (matches.call(n, DROP)) { var p = parentNode.call(n); if (p) removeChild.call(p, n); } else { if (matches.call(n, LINK)) arm(n); clean(n); }
+        }
+        if (recs[i].type === 'attributes' && recs[i].target.nodeType === 1 && matches.call(recs[i].target, LINK)) arm(recs[i].target);
+      }
+    }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['target'] });
+  } catch (_) { /* bỏ qua */ }
+})();</script>
+<html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="./lib/fonts/fonts.css"><script src="./lib/vendor/gsap.min.js"></script><script src="./lib/runtime/scene.js"></script><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden}body{font-family:"Nunito",sans-serif;color:#173f31;background:#fbf5e7;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 84px,rgba(106,136,139,.15) 85px,rgba(106,136,139,.15) 87px)}
+#cover{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:20}header{position:absolute;top:108px;left:88px;right:88px;display:flex;align-items:center;justify-content:space-between;color:#174b38}header .brand{display:flex;align-items:center;gap:14px;font-size:22px;letter-spacing:.3px;font-weight:800}header svg{width:53px;height:53px}.signature{font-size:23px;font-weight:700;color:#174b38;opacity:.5;letter-spacing:.1px}.brandline{position:absolute;top:198px;left:88px;right:88px;height:2px;background:#decda8;opacity:.8}
+.stage{position:absolute;top:310px;left:65px;width:950px;text-align:center}.icon{width:218px;height:218px;margin:0 auto 25px;transform-origin:center}.icon svg{width:100%;height:100%;overflow:visible}.context{font-size:38px;line-height:1.25;font-weight:800;margin:10px auto 30px;color:#174b38;max-width:900px}.step{display:inline-block;color:#a54b23;background:#f8dfb0;border-radius:100px;padding:9px 21px;font-size:25px;font-weight:800;letter-spacing:1.1px;margin:0 auto 20px}.bubble{position:relative;width:850px;margin:0 auto;padding:42px 28px 48px;border-radius:40px;background:#17523d;color:#fffaf0;font-weight:900;font-size:78.2px;line-height:1.2;box-shadow:0 12px 0 #dfcfab}.bubble::after{content:'';position:absolute;right:72px;bottom:-31px;width:51px;height:44px;background:#17523d;clip-path:polygon(0 0,100% 0,100% 100%)}.bubble.staff{background:#c86a32}.bubble.staff::after{background:#c86a32;right:auto;left:72px;transform:scaleX(-1)}.speaker{position:absolute;top:-23px;right:30px;background:#f4c65f;color:#143f31;border-radius:99px;padding:8px 16px;font-size:24px;line-height:1;letter-spacing:.2px}.staff .speaker{right:auto;left:30px;background:#194d3a;color:#fff8ea}.vi{font-size:49.4px;line-height:1.25;font-weight:700;margin:52px auto 0;color:#354d3c}.key{display:inline-block;color:#f8d880;transition:none;position:relative}.tip{display:table;margin:34px auto 0;padding:16px 22px;border-radius:14px;font-weight:700;font-size:37.7px;color:#aa5425;background:#f7e5c4;line-height:1.3}.tip strong{color:#174b38}.recap{display:flex;flex-direction:column;gap:26px;width:850px;margin:40px auto 0}.row{border:4px solid #174b38;border-radius:25px;background:#fffaf0;color:#174b38;padding:21px 20px;font-size:42px;font-weight:800;line-height:1.22;box-shadow:0 8px 0 #e9dabe}.prompt{font-size:63px;line-height:1.28;font-weight:900;color:#174b38;margin:24px auto 34px}.count{display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:#f0c36a;color:#174b38;font-size:47px;font-weight:900;margin-top:24px}.visual{position:relative;margin:0 auto}.hook .icon{width:252px;height:252px}.hook .prompt{font-size:76px}.hook .context{font-size:35px}.exercise .prompt{font-size:68px}.ending .prompt{font-size:67px}#progress{position:absolute;bottom:125px;left:88px;width:904px;height:5px;background:#decda8;border-radius:99px;overflow:hidden;opacity:.8}#progress div{height:100%;background:#d77c3d;border-radius:99px;width:0}
+.row{display:flex;align-items:center;gap:22px;text-align:left;background:#fff8e7;border:3px solid #277152;box-shadow:0 8px 0 #bdcfb2,0 14px 18px #174b3820;font-size:43.7px}.row span:nth-child(2){flex:1}.row-num{font-size:25px;color:#174b38;background:#f2c65e;border-radius:16px;padding:10px}.row-arrow{font-size:34px;color:#c86a32}.follow{display:table;margin:38px auto 0;padding:25px 60px;border-radius:999px;background:#c85c30;color:white;font-size:52px;font-weight:900;box-shadow:0 12px 0 #8d3d20}.follow span{margin-right:13px}.follow-note{font-size:30px;color:#37614b;font-weight:700;margin-top:30px}.lesson-group{position:absolute;top:310px;left:65px;width:950px;text-align:center}.lesson-group .bubble{font-size:78.2px}.note{font-size:42px;color:#aa5425;background:#f7e5c4;border-radius:18px;display:table;margin:28px auto 0;padding:16px 22px;max-width:850px;font-weight:800}.cards .row{margin-bottom:24px}.blank{visibility:hidden} </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="255.86666666666667" data-fps="30" data-width="1080" data-height="1920"><div id="cover" style="display:none"></div><header><div class="brand"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M68 35c0 18-14 29-34 29-5 0-8 0-12-2L10 68l3-13C8 50 7 43 7 35 7 19 20 9 38 9S68 20 68 35Z" fill="#fff8e7" stroke="#174e39" stroke-width="5" stroke-linejoin="round"/><circle cx="28" cy="34" r="3.6" fill="#174e39"/><circle cx="47" cy="34" r="3.6" fill="#174e39"/><path d="M29 44c4 7 13 7 18 0" stroke="#174e39" stroke-width="4" stroke-linecap="round"/><path d="M55 51 69 23l7 4-14 28-9 5Z" fill="#f3b943" stroke="#174e39" stroke-width="3" stroke-linejoin="round"/></svg><span>MỖI NGÀY MỘT TÌNH HUỐNG</span></div><span class="signature"></span></header><div class="brandline"></div><main class="stage" id="stage"></main><div id="progress"><div></div></div></div><script>
+const icons={
+plane:`<path d="M12 73 44 63 64 16 Q68 7 74 11 Q78 14 76 22 L65 61 94 76 94 85 60 78 51 96 42 96 45 77 19 84Z" fill="#f2c45e" stroke="#174b38" stroke-width="5" stroke-linejoin="round"/>`,
+checkin:`<rect x="9" y="49" width="87" height="38" rx="5" fill="#edb95e" stroke="#174b38" stroke-width="5"/><path d="M9 67h87M27 49V25h40v24" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="37" y="29" width="20" height="15" rx="2" fill="#fff8e7"/><circle cx="79" cy="40" r="9" fill="#e7ac65" stroke="#174b38" stroke-width="4"/><path d="M72 48h14" stroke="#174b38" stroke-width="4"/>`,
+passport:`<rect x="21" y="10" width="61" height="84" rx="8" fill="#176047" stroke="#143f31" stroke-width="5"/><path d="M30 10v84" stroke="#f5ddac" stroke-width="3"/><circle cx="56" cy="49" r="16" fill="none" stroke="#f6c55e" stroke-width="4"/><path d="M40 49h32M56 33c-8 9-8 22 0 32M56 33c8 9 8 22 0 32" fill="none" stroke="#f6c55e" stroke-width="3"/>`,
+hand:`<rect x="40" y="14" width="39" height="54" rx="5" fill="#176047" stroke="#143f31" stroke-width="5"/><circle cx="59" cy="39" r="9" fill="none" stroke="#f6c55e" stroke-width="3"/><path d="M11 79 30 58c4-4 10-1 8 4l-4 7 17 1c5 0 8 4 6 8l-5 10H15Z" fill="#f0bc79" stroke="#174b38" stroke-width="5" stroke-linejoin="round"/>`,
+gate:`<rect x="7" y="23" width="90" height="59" rx="9" fill="#f0c364" stroke="#174b38" stroke-width="5"/><path d="M23 68V38h26v30M71 38v29" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round"/><path d="m61 56 10 11 10-11" fill="none" stroke="#174b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+clock:`<circle cx="53" cy="53" r="39" fill="#fff8e7" stroke="#174b38" stroke-width="6"/><path d="M53 29v25l17 11" fill="none" stroke="#d66d30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+check:`<circle cx="52" cy="52" r="40" fill="#f3c765" stroke="#174b38" stroke-width="5"/><path d="m30 52 15 15 29-32" fill="none" stroke="#174b38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+question:`<circle cx="52" cy="52" r="40" fill="#f3c765" stroke="#174b38" stroke-width="5"/><path d="M41 39c0-15 24-15 24 0 0 10-13 11-13 19M52 73h.1" fill="none" stroke="#174b38" stroke-width="7" stroke-linecap="round"/>`};
+
+// Generated into index.html; every visual state is calculated from the requested time.
+const groups = [{"id":"c00","label":"MỞ ĐẦU","icon":"question","kind":"lesson","heading":"","a":0,"b":4.37,"items":[{"a":0,"b":4.37,"lang":"vi","text":"Hello các con vợ! Hôm nay tiếp tục nói tiếng Anh cùng Cris nhé!","meaning":"Gặp người mới"}]},{"id":"c01","label":"MỞ ĐẦU","icon":"question","kind":"lesson","heading":"","a":4.37,"b":10.5,"items":[{"a":4.37,"b":10.5,"lang":"vi","text":"Có bao giờ gặp người mới, bạn nói ‘Hello’ rất tự tin… xong hết vốn, hai người đứng nhìn nhau chưa?","meaning":"Hello xong rồi nói gì?"}]},{"id":"c02","label":"MỞ ĐẦU","icon":"question","kind":"lesson","heading":"","a":10.5,"b":17.99,"items":[{"a":10.5,"b":17.99,"lang":"vi","text":"Hôm nay mình tập chào hỏi, giới thiệu tên, nói mình đến từ đâu và hỏi lại người ta. Cho cuộc trò chuyện có đường đi tiếp nha!","meaning":"Chào • Tên • Đến từ đâu • Hỏi lại"}]},{"id":"c03","label":"TÌNH HUỐNG","icon":"checkin","kind":"lesson","heading":"","a":17.99,"b":25.08,"items":[{"a":17.99,"b":25.08,"lang":"vi","text":"Tưởng tượng bạn vừa nhận phòng khách sạn xong, xuống khu sinh hoạt chung thì gặp Alex. Hai người bắt chuyện thế này.","meaning":"Gặp Alex ở khách sạn"}]},{"id":"c04","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":25.08,"b":28.13,"items":[{"a":25.08,"b":28.13,"lang":"en","text":"Hi, I’m Alex. What’s your name?","meaning":"Chào bạn, mình là Alex. Bạn tên gì?"}]},{"id":"c05","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":28.13,"b":31.155,"items":[{"a":28.13,"b":31.155,"lang":"en","text":"Hi, I’m Cris. Nice to meet you.","meaning":"Chào bạn, mình là Cris. Rất vui được gặp bạn."}]},{"id":"c06","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":31.155,"b":34.73,"items":[{"a":31.155,"b":34.73,"lang":"en","text":"Nice to meet you too. Where are you from?","meaning":"Mình cũng rất vui được gặp bạn. Bạn đến từ đâu?"}]},{"id":"c07","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":34.73,"b":37.905,"items":[{"a":34.73,"b":37.905,"lang":"en","text":"I’m from Vietnam. How about you?","meaning":"Mình đến từ Việt Nam. Còn bạn thì sao?"}]},{"id":"c08","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":37.905,"b":40.255,"items":[{"a":37.905,"b":40.255,"lang":"en","text":"I’m from Canada.","meaning":"Mình đến từ Canada."}]},{"id":"c09","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":40.255,"b":46.465,"items":[{"a":40.255,"b":46.465,"lang":"vi","text":"Đấy! Có tên, có quê quán, hai bên đều được nói. Mình đã vượt qua vòng ‘Hello rồi đứng cười’!","meaning":"Đấy! Có tên, có quê quán, hai bên đều được nói. Mình đã vượt qua vòng ‘Hello rồi…"}]},{"id":"c10","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":46.465,"b":49.315,"items":[{"a":46.465,"b":49.315,"lang":"vi","text":"Muốn chào và giới thiệu tên, bạn nói:","meaning":"Muốn chào và giới thiệu tên, bạn nói"}]},{"id":"c11","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":49.315,"b":51.465,"items":[{"a":49.315,"b":51.465,"lang":"en","text":"Hi, I’m Cris.","meaning":"Chào bạn, mình là Cris."}]},{"id":"c12","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":51.465,"b":53.675,"items":[{"a":51.465,"b":53.675,"lang":"vi","text":"Chào bạn, mình là Cris.","meaning":"Chào bạn, mình là Cris"}]},{"id":"c13","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":53.675,"b":56.765,"items":[{"a":53.675,"b":56.765,"lang":"vi","text":"Thay Cris bằng tên của bạn là dùng được ngay.","meaning":"Thay Cris bằng tên của bạn là dùng được ngay"}]},{"id":"c14","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":56.765,"b":58.915,"items":[{"a":56.765,"b":58.915,"lang":"en","text":"My name is…","meaning":"Tên mình là…"}]},{"id":"c15","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":58.915,"b":62.805,"items":[{"a":58.915,"b":62.805,"lang":"vi","text":"cũng đúng, nhưng hôm nay cứ chọn một cách cho dễ nhớ nha.","meaning":"cũng đúng, nhưng hôm nay cứ chọn một cách cho dễ nhớ nha"}]},{"id":"c16","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":62.805,"b":64.405,"items":[{"a":62.805,"b":64.405,"lang":"vi","text":"Khi người ta hỏi:","meaning":"Khi người ta hỏi"}]},{"id":"c17","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":64.405,"b":66.63,"items":[{"a":64.405,"b":66.63,"lang":"en","text":"Where are you from?","meaning":"Bạn đến từ đâu?"}]},{"id":"c18","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":66.63,"b":68.28,"items":[{"a":66.63,"b":68.28,"lang":"vi","text":"Bạn đến từ đâu?","meaning":"Bạn đến từ đâu?"}]},{"id":"c19","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":68.28,"b":70.33,"items":[{"a":68.28,"b":70.33,"lang":"vi","text":"Bạn có thể trả lời:","meaning":"Bạn có thể trả lời"}]},{"id":"c20","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":70.33,"b":72.805,"items":[{"a":70.33,"b":72.805,"lang":"en","text":"I’m from Vietnam.","meaning":"Mình đến từ Việt Nam."}]},{"id":"c21","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":72.805,"b":74.775,"items":[{"a":72.805,"b":74.775,"lang":"vi","text":"Mình đến từ Việt Nam.","meaning":"Mình đến từ Việt Nam"}]},{"id":"c22","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":74.775,"b":77.705,"items":[{"a":74.775,"b":77.705,"lang":"vi","text":"Bạn cũng có thể nói tên thành phố, chẳng hạn","meaning":"Bạn cũng có thể nói tên thành phố, chẳng hạn"}]},{"id":"c23","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":77.705,"b":79.98,"items":[{"a":77.705,"b":79.98,"lang":"en","text":"I’m from Hanoi.","meaning":"Mình đến từ Hà Nội."}]},{"id":"c24","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":79.98,"b":83.23,"items":[{"a":79.98,"b":83.23,"lang":"vi","text":"Nếu người kia chưa biết Hà Nội ở đâu thì thêm:","meaning":"Nếu người kia chưa biết Hà Nội ở đâu thì thêm"}]},{"id":"c25","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":83.23,"b":85.68,"items":[{"a":83.23,"b":85.68,"lang":"en","text":"It’s in Vietnam.","meaning":"Thành phố đó ở Việt Nam."}]},{"id":"c26","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":85.68,"b":87.89,"items":[{"a":85.68,"b":87.89,"lang":"vi","text":"Thành phố đó ở Việt Nam.","meaning":"Thành phố đó ở Việt Nam"}]},{"id":"c27","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":87.89,"b":90.18,"items":[{"a":87.89,"b":90.18,"lang":"vi","text":"Trả lời xong, mình hỏi lại:","meaning":"Trả lời xong, mình hỏi lại"}]},{"id":"c28","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":90.18,"b":92.305,"items":[{"a":90.18,"b":92.305,"lang":"en","text":"How about you?","meaning":"Còn bạn thì sao?"}]},{"id":"c29","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":92.305,"b":94.115,"items":[{"a":92.305,"b":94.115,"lang":"vi","text":"Còn bạn thì sao?","meaning":"Còn bạn thì sao?"}]},{"id":"c30","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":94.115,"b":95.715,"items":[{"a":94.115,"b":95.715,"lang":"vi","text":"Ghép lại nhé:","meaning":"Ghép lại nhé"}]},{"id":"c31","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":95.715,"b":98.89,"items":[{"a":95.715,"b":98.89,"lang":"en","text":"I’m from Vietnam. How about you?","meaning":"Mình đến từ Việt Nam. Còn bạn thì sao?"}]},{"id":"c32","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":98.89,"b":106.22,"items":[{"a":98.89,"b":106.22,"lang":"vi","text":"Vừa trả lời, vừa cho người ta cơ hội chia sẻ. Cuộc trò chuyện là chuyền bóng, mình đừng ôm bóng chạy về nhà nha!","meaning":"Vừa trả lời, vừa cho người ta cơ hội chia sẻ. Cuộc trò chuyện là chuyền bóng,…"}]},{"id":"c33","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":106.22,"b":109.31,"items":[{"a":106.22,"b":109.31,"lang":"vi","text":"Còn khi mới làm quen, bạn có thể nói","meaning":"Còn khi mới làm quen, bạn có thể nói"}]},{"id":"c34","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":109.31,"b":111.61,"items":[{"a":109.31,"b":111.61,"lang":"en","text":"Nice to meet you.","meaning":"Rất vui được gặp bạn."}]},{"id":"c35","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":111.61,"b":115.34,"items":[{"a":111.61,"b":115.34,"lang":"vi","text":"Rất vui được gặp bạn. Nếu người ta nói trước, mình đáp","meaning":"Rất vui được gặp bạn. Nếu người ta nói trước, mình đáp"}]},{"id":"c36","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":115.34,"b":117.79,"items":[{"a":115.34,"b":117.79,"lang":"en","text":"Nice to meet you too.","meaning":"Mình cũng rất vui được gặp bạn."}]},{"id":"c37","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":117.79,"b":119.39,"items":[{"a":117.79,"b":119.39,"lang":"vi","text":"Mình cũng vậy.","meaning":"Mình cũng vậy"}]},{"id":"c38","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":119.39,"b":125.36,"items":[{"a":119.39,"b":125.36,"lang":"vi","text":"Nhưng làm quen ngoài đời thì đâu phải ai cũng nói đúng kịch bản của Cris. Có người sẽ hỏi thêm:","meaning":"Nhưng làm quen ngoài đời thì đâu phải ai cũng nói đúng kịch bản của Cris. Có…"}]},{"id":"c39","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":125.36,"b":127.76,"items":[{"a":125.36,"b":127.76,"lang":"en","text":"Where do you live now?","meaning":"Hiện tại bạn sống ở đâu?"}]},{"id":"c40","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":127.76,"b":134.45,"items":[{"a":127.76,"b":134.45,"lang":"vi","text":"Câu này hỏi nơi đang sống. Ví dụ bạn quê Hà Nội nhưng hiện sống ở Đà Nẵng, thì trả lời theo nơi đang sống nhé:","meaning":"Câu này hỏi nơi đang sống. Ví dụ bạn quê Hà Nội nhưng hiện sống ở Đà Nẵng, thì…"}]},{"id":"c41","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":134.45,"b":137.725,"items":[{"a":134.45,"b":137.725,"lang":"en","text":"I live in Da Nang. How about you?","meaning":"Mình sống ở Đà Nẵng. Còn bạn thì sao?"}]},{"id":"c42","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":137.725,"b":140.4,"items":[{"a":137.725,"b":140.4,"lang":"en","text":"I live in Toronto.","meaning":"Mình sống ở Toronto."}]},{"id":"c43","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":140.4,"b":142.21,"items":[{"a":140.4,"b":142.21,"lang":"vi","text":"Thấy chưa, câu","meaning":"Thấy chưa, câu"}]},{"id":"c44","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":142.21,"b":144.335,"items":[{"a":142.21,"b":144.335,"lang":"en","text":"How about you?","meaning":"Còn bạn thì sao?"}]},{"id":"c45","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":144.335,"b":146.945,"items":[{"a":144.335,"b":146.945,"lang":"vi","text":"lại dùng được rồi! Trong đoạn này,","meaning":"lại dùng được rồi! Trong đoạn này"}]},{"id":"c46","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":146.945,"b":148.87,"items":[{"a":146.945,"b":148.87,"lang":"en","text":"I’m from…","meaning":"Mình đến từ…"}]},{"id":"c47","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":148.87,"b":150.76,"items":[{"a":148.87,"b":150.76,"lang":"vi","text":"nói mình đến từ đâu;","meaning":"nói mình đến từ đâu"}]},{"id":"c48","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":150.76,"b":152.785,"items":[{"a":150.76,"b":152.785,"lang":"en","text":"I live in…","meaning":"Mình sống ở…"}]},{"id":"c49","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":152.785,"b":154.595,"items":[{"a":152.785,"b":154.595,"lang":"vi","text":"nói nơi mình đang sống.","meaning":"nói nơi mình đang sống"}]},{"id":"c50","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":154.595,"b":161.685,"items":[{"a":154.595,"b":161.685,"lang":"vi","text":"Còn nếu người ta nói tên một thành phố mà bạn chưa biết thì sao? Đừng vội gật như thể mình có nguyên căn hộ ở đó nha.","meaning":"Còn nếu người ta nói tên một thành phố mà bạn chưa biết thì sao? Đừng vội gật như…"}]},{"id":"c51","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":161.685,"b":164.01,"items":[{"a":161.685,"b":164.01,"lang":"en","text":"I’m from Bristol.","meaning":"Mình đến từ Bristol."}]},{"id":"c52","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":164.01,"b":166.135,"items":[{"a":164.01,"b":166.135,"lang":"en","text":"Where’s that?","meaning":"Chỗ đó ở đâu vậy?"}]},{"id":"c53","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":166.135,"b":168.485,"items":[{"a":166.135,"b":168.485,"lang":"en","text":"It’s in England.","meaning":"Thành phố đó ở Anh."}]},{"id":"c54","label":"CRIS","icon":"hand","kind":"lesson","heading":"","a":168.485,"b":170.61,"items":[{"a":168.485,"b":170.61,"lang":"en","text":"Where’s that?","meaning":"Chỗ đó ở đâu vậy?"}]},{"id":"c55","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":170.61,"b":176.5,"items":[{"a":170.61,"b":176.5,"lang":"vi","text":"Chỗ đó ở đâu vậy? Hỏi một câu ngắn là mình hiểu thêm, người ta cũng có chuyện để kể tiếp.","meaning":"Chỗ đó ở đâu vậy? Hỏi một câu ngắn là mình hiểu thêm, người ta cũng có chuyện để…"}]},{"id":"c56","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":176.5,"b":185.75,"items":[{"a":176.5,"b":185.75,"lang":"vi","text":"Rồi, giờ các con vợ vào vai chính nhé! Alex hỏi, bạn trả lời bằng thông tin của mình. Mỗi lượt có năm giây. Cứ nói ra thành tiếng nha!","meaning":"Rồi, giờ các con vợ vào vai chính nhé! Alex hỏi, bạn trả lời bằng thông tin của…"}]},{"id":"c57","label":"ALEX","icon":"question","kind":"lesson","heading":"","a":185.75,"b":188.8,"items":[{"a":185.75,"b":188.8,"lang":"en","text":"Hi, I’m Alex. What’s your name?","meaning":"Chào bạn, mình là Alex. Bạn tên gì?"}]},{"id":"c58","label":"BẠN THỬ NÓI","icon":"question","kind":"practice","heading":"","a":188.8,"b":193.8,"items":[{"a":188.8,"b":193.8,"lang":"pause","text":"","meaning":"Chào lại và giới thiệu tên của bạn."}]},{"id":"c59","label":"CÙNG TÌM HIỂU","icon":"question","kind":"lesson","heading":"","a":193.8,"b":196.49,"items":[{"a":193.8,"b":196.49,"lang":"vi","text":"Ví dụ, nếu là Cris thì mình nói:","meaning":"Ví dụ, nếu là Cris thì mình nói"}]},{"id":"c60","label":"CÂU TRẢ LỜI MẪU","icon":"hand","kind":"lesson","heading":"","a":196.49,"b":199.515,"items":[{"a":196.49,"b":199.515,"lang":"en","text":"Hi, I’m Cris. Nice to meet you.","meaning":"Chào bạn, mình là Cris. Rất vui được gặp bạn."}]},{"id":"c61","label":"ALEX","icon":"question","kind":"lesson","heading":"","a":199.515,"b":203.09,"items":[{"a":199.515,"b":203.09,"lang":"en","text":"Nice to meet you too. Where are you from?","meaning":"Mình cũng rất vui được gặp bạn. Bạn đến từ đâu?"}]},{"id":"c62","label":"BẠN THỬ NÓI","icon":"question","kind":"practice","heading":"","a":203.09,"b":208.09,"items":[{"a":203.09,"b":208.09,"lang":"pause","text":"","meaning":"Nói bạn đến từ đâu, rồi hỏi “Còn bạn thì sao?”."}]},{"id":"c63","label":"CÂU TRẢ LỜI MẪU","icon":"hand","kind":"lesson","heading":"","a":208.09,"b":211.265,"items":[{"a":208.09,"b":211.265,"lang":"en","text":"I’m from Vietnam. How about you?","meaning":"Mình đến từ Việt Nam. Còn bạn thì sao?"}]},{"id":"c64","label":"ALEX","icon":"question","kind":"lesson","heading":"","a":211.265,"b":213.59,"items":[{"a":211.265,"b":213.59,"lang":"en","text":"I’m from Bristol.","meaning":"Mình đến từ Bristol."}]},{"id":"c65","label":"BẠN THỬ NÓI","icon":"question","kind":"practice","heading":"","a":213.59,"b":218.59,"items":[{"a":213.59,"b":218.59,"lang":"pause","text":"","meaning":"Giả sử bạn chưa biết Bristol ở đâu. Hãy hỏi lại vị trí."}]},{"id":"c66","label":"CÂU TRẢ LỜI MẪU","icon":"hand","kind":"lesson","heading":"","a":218.59,"b":220.715,"items":[{"a":218.59,"b":220.715,"lang":"en","text":"Where’s that?","meaning":"Chỗ đó ở đâu vậy?"}]},{"id":"c67","label":"ALEX","icon":"hand","kind":"lesson","heading":"","a":220.715,"b":223.065,"items":[{"a":220.715,"b":223.065,"lang":"en","text":"It’s in England.","meaning":"Thành phố đó ở Anh."}]},{"id":"c68","label":"CÙNG TÌM HIỂU","icon":"check","kind":"lesson","heading":"","a":223.065,"b":229.435,"items":[{"a":223.065,"b":229.435,"lang":"vi","text":"Đấy, mình đã tiếp tục được cuộc trò chuyện rồi! Nếu chưa kịp trả lời thì tua lại, thử thêm một lượt nha.","meaning":"Đấy, mình đã tiếp tục được cuộc trò chuyện rồi! Nếu chưa kịp trả lời thì tua lại,…"}]},{"id":"on","label":"BA CÂU CẦN NHỚ","icon":"check","kind":"recap","heading":"Ba câu nên nhớ","a":229.435,"b":249.965,"items":[{"a":229.435,"b":232.285,"lang":"vi","text":"Trước khi đi, mình bỏ túi ba câu chính:","meaning":""},{"a":232.285,"b":233.885,"lang":"vi","text":"Giới thiệu tên:","meaning":""},{"a":233.885,"b":236.035,"lang":"en","text":"Hi, I’m Cris.","meaning":""},{"a":236.035,"b":237.765,"lang":"vi","text":"Nói mình đến từ đâu:","meaning":""},{"a":237.765,"b":240.24,"lang":"en","text":"I’m from Vietnam.","meaning":""},{"a":240.24,"b":241.84,"lang":"vi","text":"Hỏi lại người kia:","meaning":""},{"a":241.84,"b":243.965,"lang":"en","text":"How about you?","meaning":""},{"a":243.965,"b":249.965,"lang":"pause","text":"","meaning":""}]},{"id":"follow","label":"HẸN GẶP LẠI","icon":"hand","kind":"follow","heading":"Cùng Cris học tiếp nhé!","a":249.965,"b":255.855,"items":[{"a":249.965,"b":255.855,"lang":"vi","text":"Nhấn theo dõi để cùng Cris học thêm những tình huống tiếng Anh dùng được ngay nhé! Hẹn gặp lại các con vợ!","meaning":""}]}];
+const duration = 255.86666666666667;
+const stage = document.getElementById('stage');
+stage.style.display = 'none';
+const root = document.getElementById('root');
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1-x, 3); }
+const nodes = groups.map(g => {
+  const el = document.createElement('section'); el.className = 'lesson-group';
+  el.innerHTML = `<div class="icon"><svg viewBox="0 0 104 104">${icons[g.icon]}</svg></div><div class="step">${esc(g.label)}</div><div class="content"></div>`;
+  root.appendChild(el); return {el, content: el.querySelector('.content')};
+});
+function render(t) {
+  document.querySelector('#progress div').style.width = (100*t/duration)+'%';
+  groups.forEach((g,i) => {
+    const node=nodes[i], active=t>=g.a && t<g.b;
+    node.el.style.display=active?'block':'none'; if(!active)return;
+    const local=t-g.a, p=ease(local/.5); node.el.style.opacity=p;
+    node.el.querySelector('.icon').style.transform=`scale(${.85+.15*p})`;
+    const item=g.items.filter(x=>x.a<=t).at(-1)||g.items[0];
+    const english=g.items.filter(x=>x.lang==='en'&&x.a<=t), last=english.at(-1);
+    let h='';
+    if(g.kind==='recap') {
+      h=`<div class="context">${esc(g.heading)}</div><div class="cards">`+english.map((e,j)=>`<div class="row" style="opacity:${ease((t-e.a)/.4)};transform:translateX(${(1-ease((t-e.a)/.4))*(j%2?45:-45)}px)"><span class="row-num">${String(j+1).padStart(2,'0')}</span><span>${esc(e.text)}</span><span class="row-arrow">›</span></div>`).join('')+'</div>';
+    } else if(g.kind==='follow') {
+      h=`<div class="prompt">${esc(g.heading)}</div><div class="follow" style="opacity:${ease((local-1)/.5)}">＋ Theo dõi</div>`;
+    } else if(g.kind==='practice') {
+      const left=Math.max(1,Math.ceil(item.b-t));
+      h=`<div class="prompt">${esc(item.meaning)}</div>${item.lang==='pause'?`<div class="count">${left}</div>`:''}`;
+    } else if(last) {
+      const q=ease((t-last.a)/.45);
+      h=`<div class="bubble" style="opacity:${q};transform:translateX(${(1-q)*45}px)">${esc(last.text)}</div><div class="vi" style="opacity:${ease((t-last.a-1)/.4)}">${esc(last.meaning)}</div>`;
+      if(item.lang==='vi' && item.meaning) h+=`<div class="note" style="opacity:${ease((t-item.a)/.45)}">${esc(item.meaning)}</div>`;
+    } else h=`<div class="prompt">${esc(item.meaning)}</div>`;
+    // Updating content does not replay the animation: transforms/opacity depend only on timestamps.
+    node.content.innerHTML=h;
+  });
+}
+VideoScene.define({duration, fps:30, width:1080, height:1920, render(t){render(t)}});
+</script></body></html>

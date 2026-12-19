@@ -1,0 +1,98 @@
+{
+  "preset": "166-button-3-v2",
+  "source": "/workspace/lumreels/jobs/bai-22-mau-166/clean-voice.wav",
+  "duration": 131.2,
+  "maxPeak": 0.790008544921875,
+  "events": [
+    {
+      "t": 9,
+      "type": "section",
+      "group": "s001",
+      "duration": 0.16033333333333333,
+      "gain": 0.18612245375227673,
+      "nearbyVoiceRms": 0.08829734537257039,
+      "effectRms": 0.055627327584719354
+    },
+    {
+      "t": 43.015,
+      "type": "section",
+      "group": "s009",
+      "duration": 0.16033333333333333,
+      "gain": 0.2125643345422559,
+      "nearbyVoiceRms": 0.10084149484698364,
+      "effectRms": 0.0635301417535997
+    },
+    {
+      "t": 73.575,
+      "type": "section",
+      "group": "s015",
+      "duration": 0.16033333333333333,
+      "gain": 0.22987397300490095,
+      "nearbyVoiceRms": 0.10905326669287142,
+      "effectRms": 0.068703558016509
+    },
+    {
+      "t": 103.515,
+      "type": "section",
+      "group": "s021",
+      "duration": 0.16033333333333333,
+      "gain": 0.2520018197223511,
+      "nearbyVoiceRms": 0.11955081862479729,
+      "effectRms": 0.07531701573362229
+    },
+    {
+      "t": 107.315,
+      "type": "card",
+      "group": "recap",
+      "duration": 0.075,
+      "gain": 0.2283659196192184,
+      "nearbyVoiceRms": 0.09315300725258899,
+      "effectRms": 0.058686394569131065
+    },
+    {
+      "t": 110.465,
+      "type": "card",
+      "group": "recap",
+      "duration": 0.075,
+      "gain": 0.22115734697712106,
+      "nearbyVoiceRms": 0.0902125500218,
+      "effectRms": 0.056833906513733996
+    },
+    {
+      "t": 113.115,
+      "type": "card",
+      "group": "recap",
+      "duration": 0.075,
+      "gain": 0.26047725093338325,
+      "nearbyVoiceRms": 0.10625157766881563,
+      "effectRms": 0.06693849393135384
+    },
+    {
+      "t": 115.89,
+      "type": "question",
+      "group": "practice",
+      "duration": 0.16,
+      "gain": 0.3958952983090588,
+      "nearbyVoiceRms": 0.11910947201603565,
+      "effectRms": 0.07503896737010246
+    },
+    {
+      "t": 123.37,
+      "type": "answer",
+      "group": "s027",
+      "duration": 0.22,
+      "gain": 0.19961876243166798,
+      "nearbyVoiceRms": 0.0902125500218,
+      "effectRms": 0.056833906513733996
+    },
+    {
+      "t": 127.02,
+      "type": "follow",
+      "group": "follow",
+      "duration": 0.24,
+      "gain": 0.21848378072589808,
+      "nearbyVoiceRms": 0.11134140568689443,
+      "effectRms": 0.07014508558274349
+    }
+  ]
+}

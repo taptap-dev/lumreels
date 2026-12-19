@@ -1,0 +1,123 @@
+[
+  {
+    "a": 0,
+    "b": 2.055,
+    "group": "chao",
+    "label": "CÂU CHÀO LÀM QUEN",
+    "icon": "hand",
+    "lang": "vi",
+    "text": "là câu chào làm quen",
+    "meaning": "Nice to meet you: Rất vui được gặp bạn",
+    "kind": "lesson"
+  },
+  {
+    "a": 2.055,
+    "b": 4.08,
+    "group": "song",
+    "label": "NƠI ĐANG SỐNG",
+    "icon": "checkin",
+    "lang": "en",
+    "text": "I live in…",
+    "meaning": "Mình sống ở…",
+    "kind": "lesson"
+  },
+  {
+    "a": 4.08,
+    "b": 8.29,
+    "group": "song",
+    "label": "NƠI ĐANG SỐNG",
+    "icon": "checkin",
+    "lang": "vi",
+    "text": "dùng để nói nơi đang sống; chưa biết địa danh ở đâu thì hỏi",
+    "meaning": "Nói nơi mình đang sống",
+    "kind": "lesson"
+  },
+  {
+    "a": 8.29,
+    "b": 10.415,
+    "group": "vitri",
+    "label": "HỎI ĐỊA ĐIỂM",
+    "icon": "question",
+    "lang": "en",
+    "text": "Where’s that?",
+    "meaning": "Chỗ đó ở đâu vậy?",
+    "kind": "lesson"
+  },
+  {
+    "a": 10.415,
+    "b": 13.745,
+    "group": "luyen",
+    "label": "ĐẾN LƯỢT BẠN",
+    "icon": "question",
+    "lang": "vi",
+    "text": "Giờ thử nói tên mình, nơi mình đến, rồi thêm",
+    "meaning": "Tên bạn • Nơi bạn đến",
+    "kind": "lesson"
+  },
+  {
+    "a": 13.745,
+    "b": 15.87,
+    "group": "luyen",
+    "label": "ĐẾN LƯỢT BẠN",
+    "icon": "question",
+    "lang": "en",
+    "text": "How about you?",
+    "meaning": "Còn bạn thì sao?",
+    "kind": "lesson"
+  },
+  {
+    "a": 15.87,
+    "b": 17.47,
+    "group": "luyen",
+    "label": "ĐẾN LƯỢT BẠN",
+    "icon": "question",
+    "lang": "vi",
+    "text": "một lần nữa nha!",
+    "meaning": "Hãy thử nói một lần nữa nhé!",
+    "kind": "lesson"
+  },
+  {
+    "a": 17.47,
+    "b": 24,
+    "group": "ket",
+    "label": "HẸN GẶP LẠI",
+    "icon": "hand",
+    "lang": "vi",
+    "text": "Hẹn gặp lại các con vợ ở tình huống tiếp theo. Lần tới gặp người mới, mình có chuyện để nói rồi đó!",
+    "meaning": "Gặp người mới, mình có chuyện để nói!",
+    "kind": "lesson"
+  },
+  {
+    "a": 24,
+    "b": 26,
+    "group": "on",
+    "label": "BA CÂU CHÍNH",
+    "icon": "check",
+    "lang": "en",
+    "text": "Hi, I’m [tên].",
+    "meaning": "",
+    "kind": "recap"
+  },
+  {
+    "a": 26,
+    "b": 28,
+    "group": "on",
+    "label": "BA CÂU CHÍNH",
+    "icon": "check",
+    "lang": "en",
+    "text": "I’m from [địa điểm].",
+    "meaning": "",
+    "kind": "recap"
+  },
+  {
+    "a": 28,
+    "b": 30,
+    "group": "on",
+    "label": "BA CÂU CHÍNH",
+    "icon": "check",
+    "lang": "en",
+    "text": "How about you?",
+    "meaning": "",
+    "kind": "recap"
+  }
+]
